@@ -33,7 +33,7 @@
 <title>Ordo</title>
 <script>(function(){var h=location.hostname,ok=['ordo-site.github.io','localhost','127.0.0.1',''];
 if(ok.indexOf(h)<0&&location.protocol!=='file:'){document.documentElement.innerHTML='<body style="margin:0;background:#000;color:#fff;font:16px -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px"><div><h2>Ordo</h2><p style="opacity:.7">Эта копия не авторизована.<br>Оригинал: ordo-site.github.io</p></div></body>';throw new Error('unauthorized host')}
-window.__ORDO_BUILD='ordo-183';})();</script>
+window.__ORDO_BUILD='ordo-185';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -3255,6 +3255,99 @@ const Webcal = {
         : (e.message && e.message !== 'mint failed' ? 'Не удалось получить ссылку: ' + esc(e.message) + '. Попробуй ещё раз позже.' : 'Не удалось получить ссылку. Попробуй ещё раз позже.');
       body.innerHTML = `<p class="body2">${msg}</p><div class="actions"><button class="btn btn-q" id="wcOk">Понятно</button></div>`;
       body.querySelector('#wcOk').onclick = closeSheet;
+    }
+  }
+};
+
+/* ordo-185: уведомления в Telegram — Edge Function ordo-tg.
+   Привязка — одноразовый код (15 минут) через deep link бота;
+   статус и флаги — через /status и /prefs. Пока токен бота не положен
+   в секреты функции, маршруты отвечают 503 {error:'bot_not_configured'} —
+   фронт показывает «скоро появится» вместо мёртвой кнопки. */
+const TgNotify = {
+  BOT: 'ordo_duty_bot',
+  base(){ return SUPABASE_URL + '/functions/v1/ordo-tg'; },
+  link(code){ return 'https://t.me/' + TgNotify.BOT + '?start=' + encodeURIComponent(code); },
+  async _call(path, body){
+    if(!db) throw new Error('Нет соединения с базой');
+    if(!db.functions) throw new Error('Уведомления недоступны');
+    const { data, error } = await db.functions.invoke(path, { body: { group_id: S.group.id, ...(body || {}) } });
+    if(error){
+      let code = '';
+      try{ code = (await error.context?.json?.())?.error || ''; }catch(_){}
+      const e = new Error(code || path + ' failed');
+      e.code = code;
+      throw e;
+    }
+    return data || {};
+  },
+  linkCode(){ return TgNotify._call('ordo-tg/link-code'); },
+  status(){ return TgNotify._call('ordo-tg/status'); },
+  prefs(notify_tomorrow, notify_today){ return TgNotify._call('ordo-tg/prefs', { notify_tomorrow, notify_today }); },
+  async show(){
+    const w = sheet(`<h3>Уведомления в Telegram</h3><div id="tgBody" style="margin-top:8px"><p class="body2">Проверяем статус…</p></div>`);
+    const body = w.querySelector('#tgBody');
+    const renderNotConfigured = () => {
+      body.innerHTML = `<p class="body2">Уведомления в Telegram скоро появятся — бот ещё настраивается. Загляни сюда чуть позже.</p>
+        <div class="actions"><button class="btn btn-q" id="tgOk">Понятно</button></div>`;
+      body.querySelector('#tgOk').onclick = closeSheet;
+    };
+    const renderConnect = () => {
+      body.innerHTML = `<p class="body2">Бот напомнит о дежурстве накануне в 20:00 и утром в день дежурства в 07:30.</p>
+        <div class="actions" style="margin-top:14px"><button class="btn btn-p" id="tgLinkBtn">Подключить</button></div>
+        <p class="tiny" style="margin-top:14px">Нажимая «Подключить», ты получишь одноразовый код для бота @ordo_duty_bot.</p>`;
+      body.querySelector('#tgLinkBtn').onclick = async () => {
+        body.innerHTML = `<p class="body2">Получаем код…</p>`;
+        try{
+          const d = await TgNotify.linkCode();
+          const code = d.code || '';
+          const link = d.link || TgNotify.link(code);
+          body.innerHTML = `<p class="body2">Открой бота и нажми Start — код действует 15 минут.</p>
+            <div class="actions" style="margin-top:14px"><a class="btn btn-p" id="tgOpen" style="text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Открыть в Telegram</a></div>
+            <p class="body2" style="margin-top:12px">Или отправь боту код вручную:</p>
+            <div class="field" style="margin-top:8px"><input class="inp" id="tgCode" readonly value="${esc(code)}"></div>
+            <div class="actions"><button class="btn btn-q" id="tgCopy">Копировать код</button></div>
+            <p class="tiny" style="margin-top:14px">После Start бот подтвердит подключение — статус здесь обновится.</p>`;
+          body.querySelector('#tgCopy').onclick = async () => {
+            try{ await navigator.clipboard.writeText(code); toast('Код скопирован'); }
+            catch(_){ const el = document.getElementById('tgCode'); if(el){ el.select(); toast('Выдели код и скопируй вручную'); } }
+          };
+        }catch(e){
+          if(e.code === 'bot_not_configured'){ renderNotConfigured(); return; }
+          body.innerHTML = `<p class="body2">Не удалось получить код. Попробуй ещё раз позже.</p><div class="actions"><button class="btn btn-q" id="tgRetry">Попробовать ещё раз</button></div>`;
+          body.querySelector('#tgRetry').onclick = renderConnect;
+        }
+      };
+    };
+    const renderConnected = (st) => {
+      const tom = st.notify_tomorrow !== false, today = st.notify_today !== false;
+      body.innerHTML = `<p class="body2">Подключено — бот @ordo_duty_bot будет писать о твоих дежурствах.</p>
+        <div class="rows" style="margin-top:14px">
+          <label class="row" style="cursor:pointer"><div class="grow"><b>Накануне в 20:00</b><div class="sub">Напомнить вечером перед дежурством</div></div><input type="checkbox" id="tgTom"${tom ? ' checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)"></label>
+          <label class="row" style="cursor:pointer"><div class="grow"><b>В день дежурства в 07:30</b><div class="sub">Напомнить утром в день дежурства</div></div><input type="checkbox" id="tgToday"${today ? ' checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)"></label>
+        </div>
+        <p class="tiny" style="margin-top:14px">Чтобы отписаться полностью, отправь боту команду /stop.</p>`;
+      const onTgl = async (input) => {
+        const nt = body.querySelector('#tgTom').checked, nd = body.querySelector('#tgToday').checked;
+        input.disabled = true;
+        try{ await TgNotify.prefs(nt, nd); toast('Настройки уведомлений сохранены'); }
+        catch(_){ input.checked = !input.checked; toast('Не удалось сохранить настройку'); }
+        input.disabled = false;
+      };
+      body.querySelector('#tgTom').onchange = (e) => onTgl(e.target);
+      body.querySelector('#tgToday').onchange = (e) => onTgl(e.target);
+    };
+    try{
+      const st = await TgNotify.status();
+      if(st.subscribed) renderConnected(st);
+      else renderConnect();
+    }catch(e){
+      if(e.code === 'bot_not_configured'){ renderNotConfigured(); return; }
+      const msg = (e.message && e.message !== 'ordo-tg/status failed')
+        ? 'Не удалось проверить статус: ' + esc(e.message) + '. Попробуй ещё раз позже.'
+        : 'Не удалось проверить статус уведомлений. Попробуй ещё раз позже.';
+      body.innerHTML = `<p class="body2">${msg}</p><div class="actions"><button class="btn btn-q" id="tgOk">Понятно</button></div>`;
+      body.querySelector('#tgOk').onclick = closeSheet;
     }
   }
 };
@@ -6627,6 +6720,7 @@ function vProfile(){
     EmailSwitch.profileRow(),
     isLeader() ? `<button class="row" id="pfExp"><div class="grow">Экспорт в Excel</div><span class="chev">›</span></button>` : '',
     (me && !S.demo) ? `<button class="row" id="pfWebcal"><div class="grow"><b>Живая подписка (webcal)</b><div class="sub">Календарь обновляется сам при изменении очереди — обычно в течение нескольких часов.</div></div><span class="chev">›</span></button>` : '',
+    (me && !S.demo) ? `<button class="row" id="pfTg"><div class="grow"><b>Уведомления в Telegram</b><div class="sub">Напоминания о дежурствах — накануне в 20:00 и утром в день дежурства.</div></div><span class="chev">›</span></button>` : '',
     isStaff() ? `<button class="row" id="pfAdm"><div class="grow"><b>Администрирование</b><div class="sub">Группы, доступ, состояние, события</div></div><span class="chev">›</span></button>` : '',
     `<button class="row" id="pfVol"><div class="grow"><b>Волонтёрство</b><div class="sub">События и запись</div></div><span class="chev">›</span></button>`,
     `<button class="row" id="pfAbout"><div class="grow">О проекте</div><span class="chev">›</span></button>`,
@@ -6698,6 +6792,7 @@ function vProfile(){
   const pe = $('#pfEmail'); if(pe) pe.onclick = () => { const st = EmailSwitch.status(); if(st === 'synthetic') EmailSwitch.openSheet(false); else if(st === 'confirmed') EmailSwitch.openSheet(true); else EmailSwitch.openConfirmSheet(); };
     const ex = $('#pfExp'); if(ex) ex.onclick = () => Authz.exportExcel();
   const wc = $('#pfWebcal'); if(wc) wc.onclick = () => Webcal.show();
+  const tg = $('#pfTg'); if(tg) tg.onclick = () => TgNotify.show();
   const ad = $('#pfAdm'); if(ad) ad.onclick = () => { S.view = 'admin'; render(); };
   const vl = $('#pfVol'); if(vl) vl.onclick = () => { S.view = 'vol'; render(); };
   $('#pfAbout').onclick = () => openAboutSheet();
