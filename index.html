@@ -31,9 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){var h=location.hostname,ok=['ordo-site.github.io','localhost','127.0.0.1',''];
-if(ok.indexOf(h)<0&&location.protocol!=='file:'){document.documentElement.innerHTML='<body style="margin:0;background:#000;color:#fff;font:16px -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px"><div><h2>Ordo</h2><p style="opacity:.7">Эта копия не авторизована.<br>Оригинал: ordo-site.github.io</p></div></body>';throw new Error('unauthorized host')}
-window.__ORDO_BUILD='ordo-185';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-200-cupertino';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2691,6 +2689,591 @@ body:not(.light)::after{content:'';position:fixed;inset:0;z-index:-1;pointer-eve
 .me-big.me-word{font-size:clamp(40px,14.5vw,74px);letter-spacing:-.045em;line-height:1}
 /* palette v2: поля ввода — отдельный уровень поверхности */
 input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{background-color:var(--field)}
+
+/* ========================================================================
+   ORDO · CUPERTINO CRAFT LAYER
+   Concentrated Apple design language: pure materials, optical glass,
+   spring physics, SF typography discipline, zero visual noise.
+   ======================================================================== */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --bg: #000000;
+  --bg2: #121214;
+  --surface: rgba(24, 24, 27, 0.78);
+  --surface-solid: #161618;
+  --field: rgba(255, 255, 255, 0.055);
+  --sheet: rgba(28, 28, 30, 0.92);
+  --bar: rgba(12, 12, 14, 0.72);
+  --text: #F5F5F7;
+  --sec: #A1A1A6;
+  --ter: #6E6E73;
+  --edge: rgba(255, 255, 255, 0.09);
+  --edge-strong: rgba(255, 255, 255, 0.16);
+  --hair: rgba(255, 255, 255, 0.09);
+  --fill: rgba(255, 255, 255, 0.065);
+  --accent: #0A84FF;
+  --accent-soft: rgba(10, 132, 255, 0.14);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --elev: 0 20px 50px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --ap-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ap-sheen: rgba(255, 255, 255, 0.055);
+}
+
+body.light {
+  --bg: #F5F5F7;
+  --bg2: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #FFFFFF;
+  --field: rgba(0, 0, 0, 0.042);
+  --sheet: rgba(255, 255, 255, 0.94);
+  --bar: rgba(245, 245, 247, 0.76);
+  --text: #1D1D1F;
+  --sec: #6E6E73;
+  --ter: #86868B;
+  --edge: rgba(0, 0, 0, 0.065);
+  --edge-strong: rgba(0, 0, 0, 0.13);
+  --hair: rgba(0, 0, 0, 0.075);
+  --fill: rgba(0, 0, 0, 0.045);
+  --accent: #007AFF;
+  --accent-soft: rgba(0, 122, 255, 0.10);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --elev: 0 12px 36px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ap-sheen: rgba(0, 122, 255, 0.045);
+}
+
+/* Remove twinkling CSS dots for pure studio obsidian / gallery white */
+body:not(.light)::after { display: none !important; }
+
+body:not(.light) {
+  background:
+    radial-gradient(1100px 520px at 50% -120px, rgba(255, 255, 255, 0.055), transparent 65%),
+    radial-gradient(760px 420px at 85% -60px, rgba(10, 132, 255, 0.07), transparent 68%),
+    #000000;
+  background-attachment: fixed;
+}
+
+body.light {
+  background:
+    radial-gradient(1000px 480px at 50% -120px, rgba(255, 255, 255, 0.95), transparent 65%),
+    #F5F5F7;
+  background-attachment: fixed;
+}
+
+/* Generous Apple keynote breathing room on landing */
+.auth.land {
+  padding-inline: clamp(24px, 5vw, 64px) !important;
+}
+
+/* Optical Apple Typography */
+.hero, .auth h1 {
+  letter-spacing: -0.042em !important;
+  font-feature-settings: "ss01", "cv01";
+}
+body:not(.light) .hero,
+body:not(.light) .auth h1 {
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(245, 245, 247, 0.78) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stitle {
+  letter-spacing: -0.036em !important;
+}
+.me-big, .rate-num, .stat-num, .fair-num, .qnum, .next-date-badge b {
+  font-feature-settings: "tnum";
+}
+
+/* Frosted Liquid Glass Chrome */
+.topbar {
+  background: var(--bar) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  border-bottom: 1px solid var(--edge) !important;
+}
+.tabbar {
+  background: var(--bar) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+}
+.sheet, .gmenu, .ordo-command-box {
+  background: var(--sheet) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(34px) !important;
+  backdrop-filter: saturate(180%) blur(34px) !important;
+  box-shadow: var(--bevel), var(--shadow) !important;
+}
+
+/* Machined Glass Surfaces + Whisper-Subtle Cursor Specular Sheen */
+.nextcard, .rows, .tcard, .achv, .stat-card, .faircard, .mecard, .ratecard,
+.ordo-queue-tools, .auth .login-card, .qrow, .ap-widget, .ap-cal-card, .ap-fit-card {
+  position: relative;
+  background: var(--surface) !important;
+  border: 1px solid var(--edge) !important;
+  box-shadow: var(--bevel), var(--elev) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  backdrop-filter: saturate(160%) blur(20px);
+  --mx: 50%;
+  --my: 0%;
+  transition: transform 0.28s var(--ap-spring), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.28s var(--ap-spring) !important;
+}
+
+.mecard::before, .nextcard::before, .faircard::before {
+  display: none !important; /* remove left accent stripe for pure Apple surface */
+}
+
+/* Soft optical glass light reflection following pointer */
+.mecard::after, .ratecard::after, .nextcard::after, .faircard::after,
+.stat-card::after, .qrow::after, .auth .login-card::after, .ap-widget::after,
+.ap-cal-card::after, .ap-fit-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--mx) var(--my), var(--ap-sheen), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.ap-lit::after { opacity: 1 !important; }
+
+/* Apple Spring Press Tactility */
+.mecard:active, .ratecard:active, .nextcard:active, .qrow:active, .btn:active, .ap-island:active {
+  transform: scale(0.982) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mecard:hover, .ratecard:hover, .nextcard:hover, .qrow:hover, .stat-card:hover, .ap-cal-card:hover {
+    border-color: var(--edge-strong) !important;
+  }
+  .btn-p:not([disabled]):hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+}
+
+/* Pill-style Apple Primary CTA & Crisp Inputs */
+.btn-p {
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 20px rgba(0, 0, 0, 0.18) !important;
+}
+.inp, select.inp, textarea.inp {
+  background: var(--field) !important;
+  border: 1px solid var(--edge) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+.inp:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--accent) 26%, transparent) !important;
+}
+
+/* ---------- Dynamic Island / Live Activity in Topbar ---------- */
+.ap-island-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ap-island {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  background: #000000;
+  color: #F5F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  max-width: 260px;
+  cursor: pointer;
+  transition: transform 0.28s var(--ap-spring), box-shadow 0.25s ease, padding 0.25s var(--ap-spring);
+}
+.ap-island:hover {
+  transform: scale(1.025);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.ap-island-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30D158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+  flex: none;
+  animation: apBreath 2.4s ease-in-out infinite;
+}
+@keyframes apBreath {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+.ap-island-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ap-island-time {
+  color: #A1A1A6;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  flex: none;
+}
+.ap-island-pop {
+  position: fixed;
+  top: calc(68px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  width: min(360px, calc(100vw - 28px));
+  padding: 18px 20px;
+  border-radius: 28px;
+  background: #0B0B0D;
+  color: #F5F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: apIslandIn 0.34s var(--ap-spring);
+}
+@keyframes apIslandIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.86) translateY(-12px); }
+  to { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+}
+.ap-ip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ap-ip-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.ap-ip-sub {
+  font-size: 13px;
+  color: #A1A1A6;
+  margin-top: 2px;
+}
+.ap-ip-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin: 14px 0 12px;
+}
+.ap-ip-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #30D158;
+  transition: width 0.4s var(--ap-spring);
+}
+.ap-ip-actions {
+  display: flex;
+  gap: 8px;
+}
+.ap-ip-actions button {
+  flex: 1;
+  min-height: 38px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+.ap-ip-actions button.primary {
+  background: #0A84FF;
+  color: #FFFFFF;
+}
+@media (max-width: 720px) {
+  .ap-island { display: none; }
+}
+
+/* ---------- Login Screen: Native iOS Widget Preview ---------- */
+.ap-widget {
+  width: 100%;
+  max-width: 410px;
+  margin: 28px 0 0;
+  padding: 20px 22px;
+  border-radius: 26px;
+}
+.ap-w-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sec);
+}
+.ap-w-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+.ap-w-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+.ap-w-title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.15;
+}
+.ap-w-sub {
+  font-size: 14px;
+  color: var(--sec);
+  margin-top: 5px;
+}
+.ap-w-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+.ap-w-tabs button {
+  flex: 1;
+  min-height: 32px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sec);
+  transition: all 0.22s var(--ap-spring);
+}
+.ap-w-tabs button.on {
+  background: var(--surface-solid);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* ---------- Home Hero Me-Card: Integrated Apple Activity Ring ---------- */
+.mecard {
+  border-radius: 24px !important;
+}
+.ap-me-ring {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+}
+.ap-me-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ap-me-ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sec);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Queue View Switcher (iOS Segmented Control: Список | Календарь) ---------- */
+.ap-seg {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--fill);
+  border: 1px solid var(--edge);
+  min-width: 196px;
+}
+.ap-seg-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transition: transform 0.3s var(--ap-spring);
+  pointer-events: none;
+}
+.ap-seg[data-pos="1"] .ap-seg-thumb {
+  transform: translateX(100%);
+}
+.ap-seg button {
+  position: relative;
+  z-index: 1;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sec);
+  transition: color 0.2s ease;
+}
+.ap-seg button.on {
+  color: var(--text);
+}
+
+/* Queue Calendar Timeline View (Apple Calendar Craft) */
+.ap-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.ap-cal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.ap-cal-card.me {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--edge)) !important;
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface)) !important;
+}
+.ap-cal-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ap-cal-day {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ap-cal-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sec);
+  text-transform: capitalize;
+}
+.ap-cal-people {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ap-cal-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.ap-cal-person span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Profile: Apple Fitness-Style Discipline Ring Card ---------- */
+.ap-fit-card {
+  margin-top: 12px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+@media (max-width: 500px) {
+  .ap-fit-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+.ap-fit-ring {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex: none;
+}
+.ap-fit-ring-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.ap-fit-ring-val b {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1;
+}
+.ap-fit-body {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.ap-fit-title {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--text);
+}
+.ap-fit-sub {
+  font-size: 13px;
+  color: var(--sec);
+  margin-top: 3px;
+}
+.ap-streak-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.ap-sdot {
+  width: 10px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--fill);
+  transition: transform 0.2s var(--ap-spring), opacity 0.2s ease;
+}
+.ap-sdot.ok { background: var(--green); }
+.ap-sdot.ab { background: var(--amber); }
+.ap-sdot.es { background: var(--red); }
+.ap-sdot.sub { background: var(--accent); }
+.ap-sdot:hover { transform: scaleY(1.22); }
+
+/* ---------- Liquid Sliding Sidebar Selection Pill (Desktop) ---------- */
+@media (min-width: 960px) {
+  .tabbar-in { position: relative; }
+  .ap-rail-pill {
+    position: absolute;
+    left: 17px;
+    right: 17px;
+    height: 52px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    box-shadow: var(--bevel);
+    pointer-events: none;
+    transition: transform 0.36s var(--ap-spring), opacity 0.2s ease;
+    z-index: 0;
+  }
+  .tabbar-in .tab { position: relative; z-index: 1; }
+  .tabbar-in .tab.on { background: transparent !important; border-color: transparent !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-island-dot, .ap-island-pop { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2781,7 +3364,7 @@ const Theme = {
     document.querySelectorAll('.themebtn').forEach(b => b.innerHTML = next==='light' ? ICON.moon : ICON.sun);
   },
   toggle(){ Easter.apply('off'); Theme.apply(document.body.classList.contains('light') ? 'dark' : 'light'); },
-  init(){ let t=null; try{ t = localStorage.getItem('dutysite-theme'); }catch(_){} if(!t){ t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; } Theme.apply(t); }
+  init(){ let t=null; try{ t = localStorage.getItem('dutysite-theme'); }catch(_){} if(!t){ t = 'dark'; } Theme.apply(t); }
 };
 
 /* ---------------- easter eggs: hidden themes ---------------- */
@@ -3259,99 +3842,6 @@ const Webcal = {
   }
 };
 
-/* ordo-185: уведомления в Telegram — Edge Function ordo-tg.
-   Привязка — одноразовый код (15 минут) через deep link бота;
-   статус и флаги — через /status и /prefs. Пока токен бота не положен
-   в секреты функции, маршруты отвечают 503 {error:'bot_not_configured'} —
-   фронт показывает «скоро появится» вместо мёртвой кнопки. */
-const TgNotify = {
-  BOT: 'ordo_duty_bot',
-  base(){ return SUPABASE_URL + '/functions/v1/ordo-tg'; },
-  link(code){ return 'https://t.me/' + TgNotify.BOT + '?start=' + encodeURIComponent(code); },
-  async _call(path, body){
-    if(!db) throw new Error('Нет соединения с базой');
-    if(!db.functions) throw new Error('Уведомления недоступны');
-    const { data, error } = await db.functions.invoke(path, { body: { group_id: S.group.id, ...(body || {}) } });
-    if(error){
-      let code = '';
-      try{ code = (await error.context?.json?.())?.error || ''; }catch(_){}
-      const e = new Error(code || path + ' failed');
-      e.code = code;
-      throw e;
-    }
-    return data || {};
-  },
-  linkCode(){ return TgNotify._call('ordo-tg/link-code'); },
-  status(){ return TgNotify._call('ordo-tg/status'); },
-  prefs(notify_tomorrow, notify_today){ return TgNotify._call('ordo-tg/prefs', { notify_tomorrow, notify_today }); },
-  async show(){
-    const w = sheet(`<h3>Уведомления в Telegram</h3><div id="tgBody" style="margin-top:8px"><p class="body2">Проверяем статус…</p></div>`);
-    const body = w.querySelector('#tgBody');
-    const renderNotConfigured = () => {
-      body.innerHTML = `<p class="body2">Уведомления в Telegram скоро появятся — бот ещё настраивается. Загляни сюда чуть позже.</p>
-        <div class="actions"><button class="btn btn-q" id="tgOk">Понятно</button></div>`;
-      body.querySelector('#tgOk').onclick = closeSheet;
-    };
-    const renderConnect = () => {
-      body.innerHTML = `<p class="body2">Бот напомнит о дежурстве накануне в 20:00 и утром в день дежурства в 07:30.</p>
-        <div class="actions" style="margin-top:14px"><button class="btn btn-p" id="tgLinkBtn">Подключить</button></div>
-        <p class="tiny" style="margin-top:14px">Нажимая «Подключить», ты получишь одноразовый код для бота @ordo_duty_bot.</p>`;
-      body.querySelector('#tgLinkBtn').onclick = async () => {
-        body.innerHTML = `<p class="body2">Получаем код…</p>`;
-        try{
-          const d = await TgNotify.linkCode();
-          const code = d.code || '';
-          const link = d.link || TgNotify.link(code);
-          body.innerHTML = `<p class="body2">Открой бота и нажми Start — код действует 15 минут.</p>
-            <div class="actions" style="margin-top:14px"><a class="btn btn-p" id="tgOpen" style="text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Открыть в Telegram</a></div>
-            <p class="body2" style="margin-top:12px">Или отправь боту код вручную:</p>
-            <div class="field" style="margin-top:8px"><input class="inp" id="tgCode" readonly value="${esc(code)}"></div>
-            <div class="actions"><button class="btn btn-q" id="tgCopy">Копировать код</button></div>
-            <p class="tiny" style="margin-top:14px">После Start бот подтвердит подключение — статус здесь обновится.</p>`;
-          body.querySelector('#tgCopy').onclick = async () => {
-            try{ await navigator.clipboard.writeText(code); toast('Код скопирован'); }
-            catch(_){ const el = document.getElementById('tgCode'); if(el){ el.select(); toast('Выдели код и скопируй вручную'); } }
-          };
-        }catch(e){
-          if(e.code === 'bot_not_configured'){ renderNotConfigured(); return; }
-          body.innerHTML = `<p class="body2">Не удалось получить код. Попробуй ещё раз позже.</p><div class="actions"><button class="btn btn-q" id="tgRetry">Попробовать ещё раз</button></div>`;
-          body.querySelector('#tgRetry').onclick = renderConnect;
-        }
-      };
-    };
-    const renderConnected = (st) => {
-      const tom = st.notify_tomorrow !== false, today = st.notify_today !== false;
-      body.innerHTML = `<p class="body2">Подключено — бот @ordo_duty_bot будет писать о твоих дежурствах.</p>
-        <div class="rows" style="margin-top:14px">
-          <label class="row" style="cursor:pointer"><div class="grow"><b>Накануне в 20:00</b><div class="sub">Напомнить вечером перед дежурством</div></div><input type="checkbox" id="tgTom"${tom ? ' checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)"></label>
-          <label class="row" style="cursor:pointer"><div class="grow"><b>В день дежурства в 07:30</b><div class="sub">Напомнить утром в день дежурства</div></div><input type="checkbox" id="tgToday"${today ? ' checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)"></label>
-        </div>
-        <p class="tiny" style="margin-top:14px">Чтобы отписаться полностью, отправь боту команду /stop.</p>`;
-      const onTgl = async (input) => {
-        const nt = body.querySelector('#tgTom').checked, nd = body.querySelector('#tgToday').checked;
-        input.disabled = true;
-        try{ await TgNotify.prefs(nt, nd); toast('Настройки уведомлений сохранены'); }
-        catch(_){ input.checked = !input.checked; toast('Не удалось сохранить настройку'); }
-        input.disabled = false;
-      };
-      body.querySelector('#tgTom').onchange = (e) => onTgl(e.target);
-      body.querySelector('#tgToday').onchange = (e) => onTgl(e.target);
-    };
-    try{
-      const st = await TgNotify.status();
-      if(st.subscribed) renderConnected(st);
-      else renderConnect();
-    }catch(e){
-      if(e.code === 'bot_not_configured'){ renderNotConfigured(); return; }
-      const msg = (e.message && e.message !== 'ordo-tg/status failed')
-        ? 'Не удалось проверить статус: ' + esc(e.message) + '. Попробуй ещё раз позже.'
-        : 'Не удалось проверить статус уведомлений. Попробуй ещё раз позже.';
-      body.innerHTML = `<p class="body2">${msg}</p><div class="actions"><button class="btn btn-q" id="tgOk">Понятно</button></div>`;
-      body.querySelector('#tgOk').onclick = closeSheet;
-    }
-  }
-};
-
 /* ---------------- store ---------------- */
 /* сортировка групп: цифра курса, затем название по алфавиту (1АА26Н < 1ББ26Н < 2СА25Н) */
 function groupSort(a, b){
@@ -3740,6 +4230,7 @@ const Auth = {
       btn.innerHTML = '<span class="spin"></span>Входим…';
       try{
         const email = login.includes('@') ? login : login + '@ordo.invalid';
+        if(!db) throw new Error('Нет подключения к серверу. Откройте «Посмотреть демо».');
         const { error } = await db.auth.signInWithPassword({ email, password });
         if(error) throw error;
         await Store.boot();
@@ -6655,7 +7146,7 @@ const Team = {
     /* ordo-168: открывается внутри уже открытой шторки (sheetSwap) —
        backdrop не дёргается; «Назад» возвращает в «О проекте». */
     const w = sheetSwap(`<div class="sheet-head"><button class="backbtn" id="tmBack" aria-label="Назад к «О проекте»">‹</button><h3>Команда</h3></div>
-    <div class="team2" style="margin-top:14px"><div class="tcard"><img class="tava" alt="Дамир Таджиев" src="img/team-damir.jpg"><div><div class="tname"><span aria-hidden="true">𝔇𝔞𝔪𝔦𝔯</span><span class="sr-only">Дамир Таджиев</span></div><div class="trole">Автор сайта</div></div></div><div class="tcard"><img class="tava" alt="Алексей Дергалёв" src="img/team-alex.jpg"><div><div class="tname">Алексей Дергалёв</div><div class="trole">Глава старост</div></div></div><div class="tcard"><div class="tava ini" aria-hidden="true">РЩ</div><div><div class="tname">Роман Щербаков</div><div class="trole">Разработчик</div></div></div></div>
+    <div class="team2" style="margin-top:14px"><div class="tcard"><img class="tava" alt="Дамир Таджиев" src="img/team-damir.jpg" onerror="this.outerHTML='<div class=\'tava ini\'>ДТ</div>'"><div><div class="tname"><span aria-hidden="true">𝔇𝔞𝔪𝔦𝔯</span><span class="sr-only">Дамир Таджиев</span></div><div class="trole">Автор сайта</div></div></div><div class="tcard"><img class="tava" alt="Алексей Дергалёв" src="img/team-alex.jpg" onerror="this.outerHTML='<div class=\'tava ini\'>АД</div>'"><div><div class="tname">Алексей Дергалёв</div><div class="trole">Глава старост</div></div></div><div class="tcard"><div class="tava ini" aria-hidden="true">РЩ</div><div><div class="tname">Роман Щербаков</div><div class="trole">Разработчик</div></div></div></div>
     <div class="actions"><button class="btn btn-p" id="tmOk">Закрыть</button></div>`);
     w.querySelector('#tmBack').onclick = () => openAboutSheet();
     w.querySelector('#tmOk').onclick = closeSheet;
@@ -6720,7 +7211,6 @@ function vProfile(){
     EmailSwitch.profileRow(),
     isLeader() ? `<button class="row" id="pfExp"><div class="grow">Экспорт в Excel</div><span class="chev">›</span></button>` : '',
     (me && !S.demo) ? `<button class="row" id="pfWebcal"><div class="grow"><b>Живая подписка (webcal)</b><div class="sub">Календарь обновляется сам при изменении очереди — обычно в течение нескольких часов.</div></div><span class="chev">›</span></button>` : '',
-    (me && !S.demo) ? `<button class="row" id="pfTg"><div class="grow"><b>Уведомления в Telegram</b><div class="sub">Напоминания о дежурствах — накануне в 20:00 и утром в день дежурства.</div></div><span class="chev">›</span></button>` : '',
     isStaff() ? `<button class="row" id="pfAdm"><div class="grow"><b>Администрирование</b><div class="sub">Группы, доступ, состояние, события</div></div><span class="chev">›</span></button>` : '',
     `<button class="row" id="pfVol"><div class="grow"><b>Волонтёрство</b><div class="sub">События и запись</div></div><span class="chev">›</span></button>`,
     `<button class="row" id="pfAbout"><div class="grow">О проекте</div><span class="chev">›</span></button>`,
@@ -6792,7 +7282,6 @@ function vProfile(){
   const pe = $('#pfEmail'); if(pe) pe.onclick = () => { const st = EmailSwitch.status(); if(st === 'synthetic') EmailSwitch.openSheet(false); else if(st === 'confirmed') EmailSwitch.openSheet(true); else EmailSwitch.openConfirmSheet(); };
     const ex = $('#pfExp'); if(ex) ex.onclick = () => Authz.exportExcel();
   const wc = $('#pfWebcal'); if(wc) wc.onclick = () => Webcal.show();
-  const tg = $('#pfTg'); if(tg) tg.onclick = () => TgNotify.show();
   const ad = $('#pfAdm'); if(ad) ad.onclick = () => { S.view = 'admin'; render(); };
   const vl = $('#pfVol'); if(vl) vl.onclick = () => { S.view = 'vol'; render(); };
   $('#pfAbout').onclick = () => openAboutSheet();
@@ -7067,9 +7556,7 @@ function paintDutyTimer(){
 }
 setInterval(paintDutyTimer, 15000);
 if(!window.supabase){
-  root.innerHTML = `<div class="auth"><div class="wrap"><div class="eyebrow">Ordo</div>
-    <h1 style="font-size:40px;font-weight:800;margin:10px 0">Нет связи</h1>
-    <p class="body2">Не загрузилась библиотека Supabase. Проверьте интернет и обновите страницу.</p></div></div>`;
+  Auth.login();
 }else{
   db.auth.onAuthStateChange((ev, session) => {
     if(S.demo) return;
@@ -7794,6 +8281,469 @@ function initPTR(){
     if(S.view === 'queue') enhanceQueue();
     if(S.view === 'profile') addBackupEntry();
     updateScrollProgress();
+  }
+})();
+
+
+/* ========================================================================
+   ORDO · CUPERTINO CRAFT ENGINE
+   Zero sci-fi clutter. Pure Apple optics, spring physics, Live Activity
+   Dynamic Island, native iOS widget preview, Apple Calendar schedule view,
+   Fitness discipline ring, and whisper-quiet Taptic audio.
+   ======================================================================== */
+(function OrdoCupertino(){
+  'use strict';
+
+  const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- 1. SUBTLE TAPTIC AUDIO (Hardware-like micro-click) ---------- */
+  const Taptic = {
+    ctx: null,
+    enabled: (() => { try { return localStorage.getItem('ordo-ap-sound') === '1'; } catch(_) { return false; } })(),
+    ensure(){
+      if(!this.enabled) return null;
+      try {
+        if(!this.ctx){
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if(AC) this.ctx = new AC();
+        }
+        if(this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+        return this.ctx;
+      } catch(_) { return null; }
+    },
+    tap(freq = 1280, dur = 0.010, vol = 0.016){
+      const c = this.ensure(); if(!c) return;
+      try {
+        const now = c.currentTime;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(freq * 0.5, now + dur);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(now); o.stop(now + dur + 0.004);
+      } catch(_) {}
+    },
+    chime(){
+      const c = this.ensure(); if(!c) return;
+      [659.25, 987.77].forEach((f, i) => {
+        try {
+          const now = c.currentTime + i * 0.07;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.024, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+          o.connect(g); g.connect(c.destination);
+          o.start(now); o.stop(now + 0.38);
+        } catch(_) {}
+      });
+    },
+    toggle(){
+      this.enabled = !this.enabled;
+      try { localStorage.setItem('ordo-ap-sound', this.enabled ? '1' : '0'); } catch(_) {}
+      if(this.enabled) this.chime();
+      paintAudioBtn();
+      toast(this.enabled ? 'Звук касаний включён' : 'Звук касаний выключен');
+    }
+  };
+
+  document.addEventListener('click', e => {
+    const t = e.target && e.target.closest ? e.target.closest('button,.qrow,.ap-cal-card') : null;
+    if(t) Taptic.tap(t.classList.contains('tab') ? 920 : 1280);
+  }, true);
+
+  /* ---------- 2. OPTICAL GLASS SHEEN TRACKING ---------- */
+  const SHEEN_SEL = '.mecard,.ratecard,.nextcard,.faircard,.stat-card,.qrow,.auth .login-card,.ap-widget,.ap-cal-card,.ap-fit-card';
+  if(FINE && !RM){
+    let ev = null, raf = 0;
+    const step = () => {
+      raf = 0;
+      if(!ev) return;
+      const x = ev.clientX, y = ev.clientY;
+      document.querySelectorAll(SHEEN_SEL).forEach(el => {
+        const r = el.getBoundingClientRect();
+        const inside = x >= r.left - 24 && x <= r.right + 24 && y >= r.top - 24 && y <= r.bottom + 24;
+        if(inside){
+          el.classList.add('ap-lit');
+          el.style.setProperty('--mx', (x - r.left) + 'px');
+          el.style.setProperty('--my', (y - r.top) + 'px');
+        } else if(el.classList.contains('ap-lit')){
+          el.classList.remove('ap-lit');
+        }
+      });
+    };
+    window.addEventListener('pointermove', e => { ev = e; if(!raf) raf = requestAnimationFrame(step); }, { passive: true });
+    window.addEventListener('pointerleave', () => {
+      document.querySelectorAll('.ap-lit').forEach(el => el.classList.remove('ap-lit'));
+    }, { passive: true });
+  }
+
+  /* ---------- 3. DYNAMIC ISLAND LIVE ACTIVITY IN TOPBAR ---------- */
+  function closeIslandPop(){
+    const p = document.getElementById('apIslandPop');
+    if(p) p.remove();
+  }
+  function formatElapsed(iso){
+    const t = Date.parse(iso);
+    if(isNaN(t)) return '';
+    const m = Math.max(0, Math.floor((Date.now() - t) / 60000));
+    const h = Math.floor(m / 60);
+    return h ? `${h} ч ${m % 60} м` : `${m} мин`;
+  }
+  function openIslandPop(){
+    if(document.getElementById('apIslandPop')){ closeIslandPop(); return; }
+    const cur = S.state && S.state.current;
+    if(!cur) return;
+    const items = (Check.get(cur.startedAt).items) || {};
+    const done = Check.ITEMS.filter(([k]) => !!items[k]).length;
+    const pct = Math.round((done / Check.ITEMS.length) * 100);
+    const pop = document.createElement('div');
+    pop.id = 'apIslandPop';
+    pop.className = 'ap-island-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Активное дежурство');
+    pop.innerHTML = `
+      <div class="ap-ip-row">
+        <div style="min-width:0">
+          <div class="ap-ip-title">${esc((cur.names || []).join(' + '))}</div>
+          <div class="ap-ip-sub">Дежурство идёт · ${esc(formatElapsed(cur.startedAt))}</div>
+        </div>
+        <span class="ap-island-dot" style="width:10px;height:10px"></span>
+      </div>
+      <div class="ap-ip-bar"><i style="width:${pct}%"></i></div>
+      <div class="ap-ip-sub" style="margin-bottom:14px">Чек-лист: ${done} из ${Check.ITEMS.length} выполнено</div>
+      <div class="ap-ip-actions">
+        <button type="button" id="apIpHome">Открыть</button>
+        ${isLeader() ? '<button type="button" class="primary" id="apIpFin">Завершить</button>' : ''}
+      </div>`;
+    document.body.appendChild(pop);
+    pop.querySelector('#apIpHome').onclick = () => { closeIslandPop(); S.view = 'home'; render(); };
+    const fin = pop.querySelector('#apIpFin');
+    if(fin) fin.onclick = () => { closeIslandPop(); Duty.finish(); };
+    setTimeout(() => document.addEventListener('click', function onOut(e){
+      const el = document.getElementById('apIslandPop');
+      const btn = document.getElementById('apIslandBtn');
+      if(el && !el.contains(e.target) && (!btn || !btn.contains(e.target))){
+        closeIslandPop();
+        document.removeEventListener('click', onOut);
+      }
+    }), 0);
+  }
+
+  function installDynamicIsland(){
+    const bar = document.querySelector('.topbar-in');
+    const actions = document.querySelector('.top-actions');
+    if(!bar || !actions) return;
+    const old = document.getElementById('apIslandWrap');
+    if(old) old.remove();
+    const cur = S.state && S.state.current;
+    if(!cur) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'apIslandWrap';
+    wrap.className = 'ap-island-wrap';
+    const names = (cur.names || []).map(n => n.split(' ')[0]).join(' + ');
+    wrap.innerHTML = `<button type="button" class="ap-island" id="apIslandBtn" aria-label="Текущее дежурство">
+      <span class="ap-island-dot"></span>
+      <span class="ap-island-txt">${esc(names)}</span>
+      <span class="ap-island-time" id="apIslandTime">${esc(formatElapsed(cur.startedAt))}</span>
+    </button>`;
+    bar.insertBefore(wrap, actions);
+    wrap.querySelector('#apIslandBtn').onclick = e => { e.stopPropagation(); openIslandPop(); };
+  }
+  setInterval(() => {
+    const t = document.getElementById('apIslandTime');
+    if(t && S.state && S.state.current) t.textContent = formatElapsed(S.state.current.startedAt);
+  }, 15000);
+
+  /* ---------- 4. TOPBAR SUBTLE AUDIO BUTTON ---------- */
+  const SVG_AUD_ON  = '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+  const SVG_AUD_OFF = '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+
+  function paintAudioBtn(){
+    const b = document.getElementById('apAudBtn');
+    if(!b) return;
+    b.innerHTML = Taptic.enabled ? SVG_AUD_ON : SVG_AUD_OFF;
+    b.setAttribute('aria-label', Taptic.enabled ? 'Выключить звук касаний' : 'Включить звук касаний');
+    b.title = Taptic.enabled ? 'Звук касаний: вкл' : 'Звук касаний: выкл';
+  }
+  function installAudioBtn(){
+    const actions = document.querySelector('.top-actions');
+    if(!actions || document.getElementById('apAudBtn')) return;
+    const theme = actions.querySelector('.themebtn');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'apAudBtn';
+    b.className = 'iconbtn';
+    b.onclick = () => Taptic.toggle();
+    actions.insertBefore(b, theme || null);
+    paintAudioBtn();
+  }
+
+  /* ---------- 5. LOGIN: NATIVE IOS WIDGET PREVIEW ---------- */
+  function enhanceLogin(){
+    const teaser = document.querySelector('.auth .login-teaser');
+    if(!teaser || document.getElementById('apWidget')) return;
+
+    const views = [
+      { tab:'Сегодня', tag:'Сейчас на смене', title:'Аня и Макс', sub:'Чек-лист: 2 из 3 · идёт 1 ч 14 м', pct:67, col:'var(--green)' },
+      { tab:'Вы', tag:'Ваша очередь', title:'Через 2 дня', sub:'Позиция №3 из 9 · четверг', pct:72, col:'var(--accent)' },
+      { tab:'Баланс', tag:'Справедливость', title:'96 из 100', sub:'Нагрузка распределена ровно', pct:96, col:'var(--green)' }
+    ];
+    let idx = 0;
+
+    const w = document.createElement('div');
+    w.id = 'apWidget';
+    w.className = 'ap-widget rise';
+    w.innerHTML = `
+      <div class="ap-w-head">
+        <span class="ap-w-live"><span class="ap-island-dot" id="apWDot"></span><span id="apWTag"></span></span>
+        <span>Ordo</span>
+      </div>
+      <div class="ap-w-body">
+        <div style="min-width:0">
+          <div class="ap-w-title" id="apWTitle"></div>
+          <div class="ap-w-sub" id="apWSub"></div>
+        </div>
+        <svg viewBox="0 0 54 54" width="54" height="54" style="flex:none" aria-hidden="true">
+          <circle cx="27" cy="27" r="22" fill="none" stroke="var(--fill)" stroke-width="5"/>
+          <circle id="apWRing" cx="27" cy="27" r="22" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 27 27)" style="transition:stroke-dashoffset .45s var(--ap-spring), stroke .3s ease"/>
+        </svg>
+      </div>
+      <div class="ap-w-tabs">${views.map((v, i) => `<button type="button" data-wv="${i}" class="${i===0?'on':''}">${v.tab}</button>`).join('')}</div>`;
+    teaser.replaceWith(w);
+
+    const circ = 2 * Math.PI * 22;
+    const ring = w.querySelector('#apWRing');
+    ring.style.strokeDasharray = circ.toFixed(1);
+
+    const paint = () => {
+      const v = views[idx];
+      w.querySelector('#apWTag').textContent = v.tag;
+      w.querySelector('#apWTitle').textContent = v.title;
+      w.querySelector('#apWSub').textContent = v.sub;
+      w.querySelector('#apWDot').style.background = v.col;
+      ring.style.stroke = v.col;
+      ring.style.strokeDashoffset = (circ * (1 - v.pct / 100)).toFixed(1);
+      w.querySelectorAll('[data-wv]').forEach((b, i) => b.classList.toggle('on', i === idx));
+    };
+    w.querySelectorAll('[data-wv]').forEach(b => {
+      b.onclick = () => { idx = +b.dataset.wv; paint(); };
+    });
+    paint();
+  }
+
+  /* ---------- 6. HOME: INTEGRATED ACTIVITY RING IN ME-CARD ---------- */
+  function enhanceHome(){
+    const meCard = document.querySelector('main.screen .mecard');
+    if(!meCard || meCard.querySelector('.ap-me-ring')) return;
+    const q = currentQueue();
+    const meIdx = myPosition();
+    if(meIdx < 0 || !q.length) return;
+    const pct = Math.max(6, Math.round(((q.length - meIdx) / q.length) * 100));
+    const circ = 2 * Math.PI * 23;
+    const off = (circ * (1 - pct / 100)).toFixed(1);
+
+    const ring = document.createElement('div');
+    ring.className = 'ap-me-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = `<svg viewBox="0 0 58 58">
+      <circle cx="29" cy="29" r="23" fill="none" stroke="var(--fill)" stroke-width="4.5"/>
+      <circle cx="29" cy="29" r="23" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"
+        stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 29 29)"/>
+    </svg><span>№${meIdx + 1}</span>`;
+    meCard.appendChild(ring);
+  }
+
+  /* ---------- 7. QUEUE: APPLE CALENDAR SCHEDULE VIEW (Список | Календарь) ---------- */
+  S._apQueueView = S._apQueueView || 'list';
+
+  function renderSchedule(box){
+    const pairs = nextPairs(10);
+    const me = S.people.find(p => p.user_id === S.user?.id);
+    const ds = new Set(debtorIds());
+    if(!pairs.length){
+      box.innerHTML = '<p class="body2" style="margin-top:16px">Пока пусто.</p>';
+      return;
+    }
+    box.innerHTML = `<div class="ap-cal-grid">${pairs.map((pr, i) => {
+      const d = Fair.forecast(2 * i);
+      const b = Fair.dateBadge(d);
+      const hasMe = me && pr.some(p => p.id === me.id);
+      const firstId = pr[0] ? pr[0].id : '';
+      return `<button type="button" class="ap-cal-card${hasMe ? ' me' : ''}" data-calpid="${esc(firstId)}">
+        <div class="ap-cal-top">
+          <span class="ap-cal-day">${b ? b.day : ''}</span>
+          <span class="ap-cal-meta">${b ? esc(b.mon + ' · ' + b.wd) : ''}${hasMe ? ' · вы' : ''}</span>
+        </div>
+        <div class="ap-cal-people">${pr.map(p => `<div class="ap-cal-person">
+          <span>${esc(p.name)}</span>
+          ${ds.has(p.id) ? '<span class="tag amber">долг</span>' : (me && p.id === me.id ? '<span class="tag blue">вы</span>' : '')}
+        </div>`).join('')}</div>
+      </button>`;
+    }).join('')}</div>
+    <p class="tiny" style="margin-top:14px">Даты рассчитываются по рабочим дням с учётом праздников и могут сдвигаться при заменах.</p>`;
+
+    box.querySelectorAll('[data-calpid]').forEach(card => {
+      card.onclick = () => {
+        const row = document.querySelector(`#qList .qrow[data-pid="${CSS.escape(card.dataset.calpid)}"]`);
+        if(row) row.click();
+      };
+    });
+  }
+
+  function enhanceQueue(){
+    const qList = document.getElementById('qList');
+    if(!qList || document.getElementById('apQueueSeg')) return;
+    const tools = document.querySelector('.ordo-queue-tools');
+    const anchor = tools || qList;
+
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;flex-wrap:wrap';
+    bar.innerHTML = `<span class="eyebrow" style="margin:0">Вид</span>
+      <div class="ap-seg" id="apQueueSeg" data-pos="${S._apQueueView==='cal'?1:0}" role="tablist">
+        <span class="ap-seg-thumb" aria-hidden="true"></span>
+        <button type="button" data-qv="list" class="${S._apQueueView==='list'?'on':''}">Список</button>
+        <button type="button" data-qv="cal" class="${S._apQueueView==='cal'?'on':''}">Календарь</button>
+      </div>`;
+    anchor.before(bar);
+
+    const calBox = document.createElement('div');
+    calBox.id = 'apCalBox';
+    calBox.hidden = S._apQueueView !== 'cal';
+    qList.after(calBox);
+
+    const seg = bar.querySelector('#apQueueSeg');
+    const apply = v => {
+      S._apQueueView = v;
+      const isCal = v === 'cal';
+      seg.dataset.pos = isCal ? '1' : '0';
+      seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.qv === v));
+      qList.hidden = isCal;
+      if(tools) tools.hidden = isCal;
+      calBox.hidden = !isCal;
+      if(isCal) renderSchedule(calBox);
+    };
+    seg.querySelectorAll('button').forEach(b => b.onclick = () => apply(b.dataset.qv));
+    if(S._apQueueView === 'cal') apply('cal');
+  }
+
+  /* ---------- 8. PROFILE: APPLE FITNESS DISCIPLINE RING ---------- */
+  function enhanceProfile(){
+    const grid = document.querySelector('main.screen .stat-grid');
+    if(!grid || document.getElementById('apFitCard')) return;
+    const me = S.people.find(p => p.user_id === S.user?.id);
+    if(!me) return;
+
+    const log = S.state.log || [];
+    const c = Achv.counts(log, me.id);
+    const rate = c.total ? Math.round((c.present / c.total) * 100) : 100;
+    const circ = 2 * Math.PI * 33;
+    const off = (circ * (1 - rate / 100)).toFixed(1);
+
+    const evs = [];
+    log.forEach(en => {
+      if(!en || en.writeoff || !Array.isArray(en.people)) return;
+      const idx = en.people.findIndex(x => x && !x.sub && x.id === me.id);
+      if(idx < 0) return;
+      const isSub = !!(en.people[idx + 1] && en.people[idx + 1].sub);
+      evs.push({ at: en.at, status: en.people[idx].status, sub: isSub });
+    });
+    const last14 = evs.slice(-14);
+    const pad = Math.max(0, 14 - last14.length);
+    const slots = Array.from({ length: pad }, () => null).concat(last14);
+
+    const card = document.createElement('div');
+    card.id = 'apFitCard';
+    card.className = 'ap-fit-card';
+    card.innerHTML = `
+      <div class="ap-fit-ring">
+        <svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+          <circle cx="42" cy="42" r="33" fill="none" stroke="var(--fill)" stroke-width="7"/>
+          <circle cx="42" cy="42" r="33" fill="none" stroke="${rate >= 80 ? 'var(--green)' : rate >= 50 ? 'var(--amber)' : 'var(--red)'}" stroke-width="7" stroke-linecap="round"
+            stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 42 42)"/>
+        </svg>
+        <div class="ap-fit-ring-val"><b>${rate}%</b></div>
+      </div>
+      <div class="ap-fit-body">
+        <div class="ap-fit-title">Дисциплина дежурств</div>
+        <div class="ap-fit-sub" id="apFitSub">${c.total ? `Присутствие на ${c.present} из ${c.total} смен` : 'Пока нет завершённых смен'}</div>
+        <div class="ap-streak-dots">${slots.map(ev => {
+          if(!ev) return '<span class="ap-sdot" data-tip="Нет события"></span>';
+          const cls = ev.sub ? 'sub' : ev.status === STATUS.PRESENT ? 'ok' : ev.status === STATUS.ABSENT ? 'ab' : 'es';
+          const lbl = ev.sub ? 'Замена' : ev.status === STATUS.PRESENT ? 'Был' : ev.status === STATUS.ABSENT ? 'Не было' : 'Ушёл раньше';
+          return `<span class="ap-sdot ${cls}" data-tip="${esc(dateShort(ev.at) || fmt(ev.at))} · ${esc(lbl)}"></span>`;
+        }).join('')}</div>
+      </div>`;
+    grid.after(card);
+
+    const sub = card.querySelector('#apFitSub');
+    const baseSub = sub.textContent;
+    card.querySelectorAll('.ap-sdot').forEach(dot => {
+      dot.addEventListener('pointerenter', () => { sub.textContent = dot.dataset.tip; });
+      dot.addEventListener('pointerleave', () => { sub.textContent = baseSub; });
+    });
+  }
+
+  /* ---------- 9. LIQUID SLIDING SIDEBAR PILL ---------- */
+  function syncRailPill(){
+    const nav = document.querySelector('.tabbar-in');
+    if(!nav || window.innerWidth < 960) return;
+    const on = nav.querySelector('.tab.on');
+    let pill = nav.querySelector('.ap-rail-pill');
+    if(!pill){
+      pill = document.createElement('div');
+      pill.className = 'ap-rail-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      nav.prepend(pill);
+    }
+    if(!on){ pill.style.opacity = '0'; return; }
+    pill.style.opacity = '1';
+    pill.style.transform = `translate3d(0, ${on.offsetTop}px, 0)`;
+    pill.style.height = on.offsetHeight + 'px';
+  }
+
+  /* ---------- 10. LIFECYCLE HOOKS ---------- */
+  const prevShell = shell;
+  shell = function OrdoCupertinoShell(content, active){
+    closeIslandPop();
+    prevShell(content, active);
+    installDynamicIsland();
+    installAudioBtn();
+    if(active === 'home') enhanceHome();
+    if(active === 'queue') enhanceQueue();
+    if(active === 'profile') enhanceProfile();
+    requestAnimationFrame(syncRailPill);
+  };
+
+  const prevLogin = Auth.login.bind(Auth);
+  Auth.login = function OrdoCupertinoLogin(){
+    closeIslandPop();
+    prevLogin();
+    enhanceLogin();
+  };
+
+  const prevCelebrate = celebrate;
+  celebrate = function OrdoCupertinoCelebrate(){
+    prevCelebrate();
+    Taptic.chime();
+  };
+
+  window.addEventListener('resize', syncRailPill, { passive: true });
+
+  /* Initial pass */
+  if(document.querySelector('.auth')) enhanceLogin();
+  if(document.querySelector('.tabbar')){
+    installDynamicIsland();
+    installAudioBtn();
+    if(S.view === 'home') enhanceHome();
+    if(S.view === 'queue') enhanceQueue();
+    if(S.view === 'profile') enhanceProfile();
+    syncRailPill();
   }
 })();
 
