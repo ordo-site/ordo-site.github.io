@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Ordo</title>
+<!-- Ordo v2 · © 2026 Дамир Таджиев. Все права защищены. -->
+<style>
+:root{color-scheme:dark;--bg:#000;--t:#fff;--s:rgba(255,255,255,.62);--d:rgba(255,255,255,.34);--h:rgba(255,255,255,.12);--ac:#0A84FF;--red:#FF453A;
+--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;--m:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:400 17px/1.4 var(--f);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+main{max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(110px + env(safe-area-inset-bottom))}
+.k{font-size:14px;color:var(--s)}
+.big{font:800 clamp(56px,20vw,92px)/1 var(--f);letter-spacing:-.04em;margin:8px 0 0;transition:opacity .7s ease}
+.big.mono,.mono{font-family:var(--m);font-weight:700;letter-spacing:-.05em}
+.big small{font-size:.32em;font-weight:500;color:var(--s);letter-spacing:0}
+.big.done{opacity:.25}
+.ac{color:var(--ac)}
+.sub{color:var(--s);margin:10px 0 0}
+.tiny{font-size:13px;color:var(--d)}
+.stale{font-size:13px;color:var(--s);margin:0 0 18px}
+.sec{margin-top:34px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;border-bottom:1px solid var(--h);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.sw{width:51px;height:31px;border-radius:16px;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-pressed=true]{background:var(--ac)}
+.sw[aria-pressed=true]::after{transform:translateX(20px)}
+.sw:disabled{opacity:.4}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;font-weight:600;background:#fff;color:#000;margin-top:22px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4}
+.btn.q{background:none;color:var(--s);margin-top:6px;min-height:44px;font-weight:500}
+.seg{display:flex;gap:8px;flex:none}
+.seg button{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--h);color:var(--s)}
+.seg button.on{background:#fff;color:#000;border-color:#fff}
+.seg button:disabled{opacity:.4}
+.link{color:var(--s);font-size:15px;margin-top:18px;display:inline-block}
+.card{border:1px solid var(--h);border-radius:18px;padding:16px;margin-top:22px}
+/* перспектива очереди */
+.pq{margin-top:24px}
+.pq .n{font-family:var(--m);color:var(--d);font-size:.5em;margin-right:12px;font-weight:500}
+.pq div{font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 0;transition:opacity .3s}
+.pq .me,.pq .on{color:var(--ac)}
+.pq .debt{font:500 12px var(--f);color:var(--s);letter-spacing:0;margin-left:10px;border:1px solid var(--h);border-radius:8px;padding:1px 7px}
+.rest{max-height:44vh;overflow:auto;margin-top:12px;border-top:1px solid var(--h);padding-top:8px}
+.rest div{font:400 15px/1 var(--f);padding:11px 0;color:var(--s);border-bottom:1px solid var(--h);letter-spacing:0}
+.rest div.me{color:var(--ac)}
+.rest .n{font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--h)}
+nav button{flex:1;max-width:180px;min-height:48px;border-radius:12px;font-size:13px;font-weight:600;color:var(--d)}
+nav button.on{color:#fff}
+.inp{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--h);background:#0d0d0d;padding:0 16px;margin-top:12px;outline:0}
+.inp:focus{border-color:var(--ac)}
+.err{color:var(--red);font-size:14px;margin-top:12px;min-height:20px}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-90px);background:#1c1c1e;border:1px solid var(--h);padding:12px 18px;border-radius:14px;font-size:14px;transition:transform .3s;max-width:88vw;z-index:9}
+#toast.show{transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.8"></script>
+<script>
+'use strict';
+/* Бэкенд прежний: тот же проект Supabase, те же таблицы и RPC, та же форма состояния S.state */
+const SB='https://jsoxmdqniqcllvglsgbk.supabase.co',KEY='sb_publishable_GVt-j4rxXLPrTSSk64fBSQ_3HoiwMJ2';
+const db=window.supabase?window.supabase.createClient(SB,KEY):null;
+const PRESENT='present',ABSENT='absent'; /* escaped из старого журнала читается как «не был» */
+const root=document.getElementById('app'),$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={user:null,profile:null,group:null,groups:[],membership:null,people:[],state:{},ver:null,view:'home',demo:false,stale:null,busy:false,fairOpen:false};
+const CHECK=[['floor','Пол'],['chairs','Стулья'],['board','Доска']];
+
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2800)}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}};
+const hm=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+
+/* ---------- роли ---------- */
+const role=()=>S.profile?.role;
+const isStaff=()=>['admin','head','teacher'].includes(role());
+/* отметки и порядок: староста, старший староста, админ. Куратор (teacher) только смотрит */
+const canMark=()=>!S.stale&&(S.demo||['admin','head'].includes(role())||(role()!=='teacher'&&S.membership?.role==='leader'));
+const me=()=>S.people.find(p=>p.user_id===S.user?.id);
+
+/* ---------- очередь (контракт прежний) ---------- */
+function debtors(){
+  const o=new Map();
+  (S.state.log||[]).forEach(e=>(e.people||[]).forEach(i=>{if(i.sub)return;if(i.status===PRESENT)o.delete(i.id);else if(!o.has(i.id))o.set(i.id,1)}));
+  return[...o.keys()].filter(id=>S.people.some(p=>p.id===id&&!p.data?.paused));
+}
+function queue(){
+  const map=new Map(S.people.filter(p=>!p.data?.paused).map(p=>[p.id,p]));
+  const stored=new Set(S.state.queue||[]),seen=new Set();
+  const q=(S.state.queue||[]).map(id=>map.get(id)).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));
+  S.people.forEach(p=>{if(!stored.has(p.id)&&!p.data?.paused)q.push(p)});
+  const cur=new Set(S.state.current?.ids||[]);
+  const d=debtors().filter(id=>!cur.has(id)),ds=new Set(d);
+  return d.map(id=>map.get(id)).filter(Boolean).concat(q.filter(p=>!cur.has(p.id)&&!ds.has(p.id)),q.filter(p=>cur.has(p.id)));
+}
+function fairIndex(){
+  const t=new Map(S.people.filter(p=>!p.data?.paused).map(p=>[p.id,0]));
+  (S.state.log||[]).forEach(e=>{if(!Array.isArray(e?.people)||e.writeoff)return;e.people.forEach(i=>{if(i&&!i.sub&&t.has(i.id))t.set(i.id,t.get(i.id)+1)})});
+  const v=[...t.values()];if(!v.length)return null;
+  const mn=Math.min(...v),mx=Math.max(...v);if(mx+mn<=0)return null;
+  return Math.round(100*(1-Math.max(0,mx-mn-1)/(mx+mn)));
+}
+const dutiesDone=()=>(S.state.log||[]).filter(e=>e&&!e.writeoff&&(e.people||[]).length).length;
+
+/* ---------- данные ---------- */
+async function load(){
+  let r=await db.from('profiles').select('*').eq('id',S.user.id).maybeSingle();if(r.error)throw r.error;
+  const pf=S.profile=r.data;if(!pf?.college_id)throw new Error('Профиль не привязан к колледжу');
+  let g;S.membership=null;
+  if(pf.role==='teacher'){
+    const ta=await db.from('teacher_assignments').select('group_id').eq('teacher_id',S.user.id);if(ta.error)throw ta.error;
+    const ids=(ta.data||[]).map(x=>x.group_id);
+    g=ids.length?await db.from('groups').select('*').in('id',ids).order('created_at'):{data:[]};
+  }else if(pf.role==='admin'||pf.role==='head'){
+    g=await db.from('groups').select('*').eq('college_id',pf.college_id).order('created_at');
+  }else{
+    const m=await db.from('group_members').select('group_id,role').eq('user_id',S.user.id);if(m.error)throw m.error;
+    S.membership=(m.data||[])[0];if(!S.membership)throw new Error('Вас пока нет в группе');
+    g=await db.from('groups').select('*').eq('id',S.membership.group_id);
+  }
+  if(g.error)throw g.error;
+  S.groups=g.data||[];
+  let saved=null;try{saved=localStorage.getItem('dutysite-active-group')}catch(_){}
+  S.group=S.groups.find(x=>x.id===saved)||S.groups[0];
+  if(!S.group)throw new Error('Нет доступных групп');
+  if(isStaff()){const m=await db.from('group_members').select('group_id,role').eq('group_id',S.group.id).eq('user_id',S.user.id).maybeSingle();S.membership=m.data||null}
+  const[p,s]=await Promise.all([
+    db.from('people').select('id,group_id,user_id,name,active,data,created_at').eq('group_id',S.group.id).eq('active',true).order('created_at'),
+    db.from('group_state').select('state,updated_at').eq('group_id',S.group.id).single()]);
+  if(p.error)throw p.error;if(s.error)throw s.error;
+  S.people=p.data||[];S.state=s.data?.state||{};S.ver=s.data?.updated_at||null;
+  if(!Array.isArray(S.state.queue)||!S.state.queue.length)S.state.queue=S.people.map(x=>x.id);
+  S.stale=null;
+  try{localStorage.setItem('ordo2-cache-'+S.user.id,JSON.stringify({t:Date.now(),d:{profile:S.profile,group:S.group,groups:S.groups,membership:S.membership,people:S.people,state:S.state}}))}catch(_){}
+}
+async function save(){
+  if(S.demo)return;
+  S.state.updatedAt=new Date().toLocaleString('ru-RU');
+  let q=db.from('group_state').update({state:S.state,updated_by:S.user.id}).eq('group_id',S.group.id);
+  if(S.ver)q=q.eq('updated_at',S.ver);
+  const{data,error}=await q.select('updated_at,state');
+  if(error)throw error;
+  if(!data?.length){await load();throw new Error('Данные изменил другой человек. Экран обновлён, повторите.')}
+  S.ver=data[0].updated_at;if(data[0].state)S.state=data[0].state;
+}
+async function audit(action,payload){if(S.demo)return;try{await db.from('audit_log').insert({group_id:S.group.id,actor_id:S.user.id,action,payload})}catch(_){}}
+function subscribe(){
+  if(S.demo||!S.group)return;
+  if(S._ch){db.removeChannel(S._ch).catch(()=>{})}
+  const gid=S.group.id;
+  S._ch=db.channel('ordo2-'+gid).on('postgres_changes',{event:'UPDATE',schema:'public',table:'group_state',filter:`group_id=eq.${gid}`},p=>{
+    const r=p.new;if(!r||r.updated_at===S.ver||S.busy)return;
+    S.ver=r.updated_at;S.state=r.state||{};if(!Array.isArray(S.state.queue)||!S.state.queue.length)S.state.queue=S.people.map(x=>x.id);render();
+  }).subscribe();
+}
+async function act(f){
+  if(S.busy)return;S.busy=true;
+  try{await f()}catch(e){toast(e?.message||'Не получилось. Попробуйте ещё раз');if(!S.demo){try{await load()}catch(_){}}}
+  finally{S.busy=false;render()}
+}
+
+/* ---------- действия дежурства ---------- */
+async function startDuty(){
+  const q=queue();if(!q.length)throw new Error('Пока никого в очереди');
+  const ds=new Set(debtors()),D=q.filter(p=>ds.has(p.id)),R=q.filter(p=>!ds.has(p.id));
+  const pair=D.length?(R.length?[D[0],R[0]]:D.slice(0,2)):R.slice(0,2);
+  const ids=pair.map(p=>p.id),before=(S.state.queue||[]).slice();
+  S.state.current={ids,names:pair.map(p=>p.name),startedAt:new Date().toISOString(),forIds:{},mainIds:ids.slice(),marks:Object.fromEntries(ids.map(i=>[i,PRESENT])),assignComment:'',queueBefore:before};
+  const keep=(S.state.queue||[]).filter(id=>!ids.includes(id));
+  S.state.queue=keep.concat(ids);
+  await save();await audit('duty_started',{ids,names:S.state.current.names});toast('Дежурство началось');
+}
+let markT;
+function setMark(id,st){
+  const c=S.state.current;if(!c||!canMark())return;
+  c.marks={...(c.marks||{}),[id]:st};render();
+  clearTimeout(markT);markT=setTimeout(()=>act(save),350); /* быстрые тапы копятся и уходят одним сохранением */
+}
+async function finishDuty(){
+  const c=S.state.current;if(!c)return;
+  const nm=id=>S.people.find(p=>p.id===id)?.name||'?',marks=c.marks||{};
+  const st=id=>marks[id]===PRESENT||!marks[id]?PRESENT:ABSENT;
+  const counted=(c.mainIds||c.ids).some(id=>st(id)===PRESENT);
+  const word={[PRESENT]:'был(а)',[ABSENT]:'не было'};
+  S.state.log=S.state.log||[];
+  S.state.log.push({at:new Date().toISOString(),counted,
+    action:(counted?'Засчитано: ':'НЕ засчитано: ')+c.ids.map(id=>`${nm(id)} — ${word[st(id)]}`).join('; '),
+    people:c.ids.map(id=>({id,status:st(id)})),comment:''});
+  S.state.current=null;
+  await save();await audit('duty_finished',{counted,marks});
+  buzz();
+  const h=$('.big');if(h){h.classList.add('done');h.textContent='Готово'}
+  await new Promise(r=>setTimeout(r,800));
+}
+async function toggleCheck(k){
+  const c=S.state.current;if(!c)return;
+  const dc=S.state.dutyCheck=S.state.dutyCheck||{},rec=dc[c.startedAt]=dc[c.startedAt]||{items:{}};
+  const v=!rec.items[k];
+  if(!S.demo&&!canMark()){ /* дежурящая пара пишет через RPC: RLS не даёт студенту обновлять group_state */
+    const r=await db.rpc('check_toggle',{p_group_id:S.group.id,p_started_at:c.startedAt,p_item:k,p_value:v});
+    if(r.error)throw r.error;
+    if(r.data){dc[c.startedAt]=r.data.data||r.data;if(r.data.updated_at)S.ver=r.data.updated_at}
+  }else{rec.items[k]=v;await save()}
+  buzz();
+}
+async function addNote(text){
+  const c=S.state.current,t=String(text||'').trim().slice(0,200);if(!c||!t)return;
+  if(!S.demo&&!canMark()){
+    const r=await db.rpc('check_note',{p_group_id:S.group.id,p_started_at:c.startedAt,p_text:t});
+    if(r.error)throw r.error;if(r.data?.updated_at)S.ver=r.data.updated_at;
+    S.state.dutyNotes=r.data?(r.data.data||r.data):S.state.dutyNotes;
+  }else{
+    const a=S.state.dutyNotes=S.state.dutyNotes||[];
+    a.push({at:new Date().toISOString(),by:S.user.id,byName:me()?.name||S.profile?.display_name||'Участник',text:t});
+    if(a.length>20)S.state.dutyNotes=a.slice(-20);
+    await save();
+  }
+  toast('Заметка сохранена');
+}
+
+/* ---------- экраны ---------- */
+function shell(body){
+  const T=[['home','Главная'],['queue','Очередь'],['profile','Профиль']];
+  root.innerHTML=`<main id="m">${S.stale?`<p class="stale">Нет сети · данные от ${hm(S.stale)}</p>`:''}${body}</main>
+  <nav aria-label="Навигация">${T.map(([k,l])=>`<button data-t="${k}" class="${S.view===k?'on':''}"${S.view===k?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.view=b.dataset.t;render();scrollTo(0,0)});
+}
+function home(){
+  const c=S.state.current,q=queue(),m=me(),i=m?q.findIndex(p=>p.id===m.id):-1;
+  const mine=!!(c&&m&&c.ids.includes(m.id));
+  const items=(c&&S.state.dutyCheck?.[c.startedAt]?.items)||{};
+  const names=c?c.names.join(' · '):'';
+  let h='';
+  if(mine){
+    h+=`<div class="k">Ваше дежурство</div><h1 class="big ac">Сегодня</h1><p class="sub">${esc(names)}</p>`;
+  }else if(m&&i>=0){
+    const debt=debtors().includes(m.id);
+    h+=`<div class="k">${debt?'Долг · вне очереди':'Ваше место в очереди'}</div><h1 class="big mono ac">№${i+1}<small> из ${q.length}</small></h1>`;
+    h+=c?`<p class="sub">Сегодня дежурят: ${esc(names)}</p>`:'';
+  }else{
+    h+=`<div class="k">${esc(S.group.name)}</div><h1 class="big">${c?'Сегодня':'Очередь'}</h1><p class="sub">${c?esc(names):q.length+' чел.'}</p>`;
+  }
+  if(c&&(mine||canMark())){
+    h+=`<div class="sec">${CHECK.map(([k,l])=>`<div class="row"><span>${l}</span><button class="sw" data-ck="${k}" aria-pressed="${!!items[k]}" aria-label="${l}"${S.stale?' disabled':''}></button></div>`).join('')}</div>`;
+    h+=`<button class="link" id="noteBtn">Добавить заметку</button>`;
+  }
+  if(c&&canMark()){
+    const nm=id=>S.people.find(p=>p.id===id)?.name||'?',mk=c.marks||{};
+    h+=`<div class="card"><div class="k">Отметить дежурных</div>${c.ids.map(id=>{const st=mk[id]===ABSENT||mk[id]==='escaped'?ABSENT:PRESENT;
+      return`<div class="row"><span>${esc(nm(id))}</span><span class="seg"><button data-mk="${id}|${PRESENT}" class="${st===PRESENT?'on':''}">Был</button><button data-mk="${id}|${ABSENT}" class="${st===ABSENT?'on':''}">Не был</button></span></div>`}).join('')}</div>
+    <button class="btn" id="finBtn">Дежурство выполнено</button>`;
+  }else if(!c&&canMark()){
+    h+=`<button class="btn" id="startBtn">Начать дежурство</button>`;
+  }
+  const f=fairIndex();
+  if(!S.demo&&installHint())h+=`<div class="card"><div class="k">Добавь на главный экран</div><p class="tiny" style="margin:6px 0 0">${installHint()}</p><button class="link" id="instHide">Скрыть</button></div>`;
+  shell(h);
+  root.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>act(()=>toggleCheck(b.dataset.ck)));
+  root.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const[id,st]=b.dataset.mk.split('|');setMark(id,st)});
+  const n=$('#noteBtn');if(n)n.onclick=()=>{const t=prompt('Заметка к дежурству');if(t)act(()=>addNote(t))};
+  const fb=$('#finBtn');if(fb)fb.onclick=()=>act(finishDuty);
+  const sb=$('#startBtn');if(sb)sb.onclick=()=>act(startDuty);
+  const ih=$('#instHide');if(ih)ih.onclick=()=>{try{localStorage.setItem('ordo2-inst','1')}catch(_){}render()};
+}
+function installHint(){
+  const ua=navigator.userAgent||'';
+  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)return'';
+  try{if(localStorage.getItem('ordo2-inst'))return''}catch(_){}
+  if(/iPhone|iPad|iPod/.test(ua))return'Поделиться → «На экран „Домой“».';
+  if(/Android/.test(ua))return'Меню браузера → «Установить приложение».';
+  return'';
+}
+function queueView(){
+  const q=queue(),m=me(),cur=S.state.current,ds=new Set(debtors());
+  const curP=cur?cur.ids.map(id=>S.people.find(p=>p.id===id)).filter(Boolean):[];
+  const list=curP.map(p=>({p,on:1})).concat(q.filter(p=>!cur?.ids.includes(p.id)).map(p=>({p})));
+  const SZ=[44,32,25,21,18],OP=[1,.82,.62,.46,.36];
+  const top=list.slice(0,5),rest=list.slice(5);
+  const pos=p=>{const k=q.findIndex(x=>x.id===p.id);return k<0?'':String(k+1).padStart(2,'0')};
+  const tag=p=>ds.has(p.id)&&!cur?.ids.includes(p.id)?'<span class="debt">долг</span>':'';
+  const f=fairIndex();
+  let h=`<div class="k">${esc(S.group.name)}</div><h1 class="big" style="font-size:34px;margin-top:4px">Очередь</h1>
+  <div class="pq">${top.map(({p,on},k)=>`<div class="${on?'on':''}${m&&p.id===m.id?' me':''}" style="font-size:${SZ[k]}px;opacity:${OP[k]}"><span class="n">${pos(p)}</span>${esc(p.name)}${tag(p)}</div>`).join('')||'<p class="sub">Пока никого в очереди</p>'}</div>`;
+  if(rest.length)h+=`<div class="rest">${rest.map(({p})=>`<div class="${m&&p.id===m.id?'me':''}"><span class="n">${pos(p)}</span> ${esc(p.name)}${tag(p)}</div>`).join('')}</div>`;
+  if(f!=null&&dutiesDone()>=10)h+=`<button class="link" id="fairBtn">Справедливость ${f}/100</button>${S.fairOpen?'<p class="tiny" style="margin:4px 0 0">Чем ближе к 100, тем равномернее распределена нагрузка. Разрыв в одно дежурство считается идеальным.</p>':''}`;
+  shell(h);
+  const fb=$('#fairBtn');if(fb)fb.onclick=()=>{S.fairOpen=!S.fairOpen;render()};
+}
+const ROLE={admin:'Администратор',head:'Старший староста',teacher:'Куратор'};
+function profile(){
+  const m=me(),rl=ROLE[role()]||(S.membership?.role==='leader'?'Староста':'Студент');
+  shell(`<div class="k">${esc(S.group.name)}</div><h1 class="big" style="font-size:34px;margin-top:4px">${esc(m?.name||S.profile?.display_name||'Профиль')}</h1><p class="sub">${rl}</p>
+  <div class="sec"><button class="row" id="volRow"><span>Волонтёрство</span><span class="k">›</span></button>
+  ${installHint()?`<button class="row" id="instRow"><span>Добавить на главный экран</span><span class="k">›</span></button>`:''}
+  <button class="row" id="outRow"><span style="color:var(--red)">Выйти</span></button></div>
+  <p class="tiny" style="margin-top:34px">© 2026 Дамир Таджиев · Ordo</p>`);
+  $('#volRow').onclick=()=>toast('Раздел пока в старой версии сайта');
+  const ir=$('#instRow');if(ir)ir.onclick=()=>toast(installHint());
+  $('#outRow').onclick=async()=>{
+    if(S.demo){S.demo=false;S.user=null;return login()}
+    try{localStorage.removeItem('ordo2-cache-'+S.user.id)}catch(_){}
+    if(S._ch){try{await db.removeChannel(S._ch)}catch(_){}S._ch=null}
+    await db.auth.signOut();S.user=null;S.group=null;login();
+  };
+}
+function render(){
+  if(!S.user||!S.group)return;
+  if(S.view==='queue')queueView();else if(S.view==='profile')profile();else{S.view='home';home()}
+}
+
+/* ---------- вход и демо ---------- */
+function login(msg){
+  root.innerHTML=`<main style="padding-top:calc(14vh + env(safe-area-inset-top))"><div class="k">Ordo</div><h1 class="big" style="font-size:clamp(44px,14vw,64px)">Дежурство<br>без лишнего</h1>
+  <form id="lf" novalidate style="margin-top:34px"><input class="inp" id="lg" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Логин или почта" aria-label="Логин">
+  <input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль">
+  <div class="err" id="er" role="alert">${esc(msg||'')}</div><button class="btn" id="lb" type="submit" style="margin-top:8px">Войти</button></form>
+  <button class="btn q" id="demo" type="button">Посмотреть демо</button></main>`;
+  $('#demo').onclick=enterDemo;
+  $('#lf').onsubmit=async e=>{
+    e.preventDefault();
+    const l=$('#lg').value.trim().toLowerCase(),p=$('#pw').value,er=$('#er'),b=$('#lb');
+    if(!l||!p){er.textContent='Введите логин и пароль';return}
+    if(!db){er.textContent='Нет связи с сервером';return}
+    b.disabled=true;er.textContent='';
+    try{
+      const{error}=await db.auth.signInWithPassword({email:l.includes('@')?l:l+'@ordo.invalid',password:p});
+      if(error)throw error;
+      await boot();
+    }catch(x){er.textContent=/invalid/i.test(x.message||'')?'Неверный логин или пароль':(x.message||'Не получилось войти');b.disabled=false}
+  };
+}
+function enterDemo(){
+  const names=['Иванов Иван','Петрова Анна','Смирнов Артём','Кузнецова Мария','Соколов Дмитрий','Попова Екатерина','Лебедев Никита','Новикова Ольга','Морозов Сергей'];
+  const people=names.map((name,i)=>({id:'d'+i,user_id:i===1?'demo':null,name,active:true,data:{}}));
+  const ids=people.map(p=>p.id);
+  Object.assign(S,{demo:true,user:{id:'demo'},profile:{role:'student',display_name:'Гость'},group:{id:'demo',name:'3СА24Н · демо'},groups:[],
+    membership:{role:'leader'},people,stale:null,view:'home',state:{queue:ids,log:[],
+      current:{ids:['d0','d1'],names:[names[0],names[1]],startedAt:new Date().toISOString(),forIds:{},mainIds:['d0','d1'],marks:{d0:PRESENT,d1:PRESENT}}}});
+  render();
+}
+
+/* ---------- запуск ---------- */
+async function boot(){
+  if(!db)return login('Нет связи с сервером');
+  const{data:{session}}=await db.auth.getSession();
+  if(!session)return login();
+  S.user=session.user;
+  try{await load()}
+  catch(e){
+    let c=null;try{c=JSON.parse(localStorage.getItem('ordo2-cache-'+S.user.id)||'null')}catch(_){}
+    if(!c){root.innerHTML=`<main><h1 class="big" style="font-size:34px">Не загрузилось</h1><p class="sub">${esc(e.message||'Проверьте сеть')}</p><button class="btn" id="rt">Повторить</button><button class="btn q" id="ex">Выйти</button></main>`;
+      $('#rt').onclick=boot;$('#ex').onclick=async()=>{await db.auth.signOut();login()};return}
+    Object.assign(S,c.d);S.stale=c.t;
+  }
+  subscribe();render();
+}
+addEventListener('online',()=>{if(S.user&&!S.demo&&S.stale)boot()});
+if(db)db.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'&&!S.demo){S.user=null;S.group=null;login()}});
+boot();
+</script>
+</body>
+</html>
