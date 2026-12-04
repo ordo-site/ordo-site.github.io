@@ -2716,6 +2716,19 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 .stat-card{padding:16px 14px;border-radius:18px}
 .sec{margin-top:28px}
 .eyebrow{letter-spacing:.08em}
+/* ordo-202 motion: одно появление для всех экранов (вход, Главная, Очередь, Профиль): 0.45 с, 12 px, одна кривая, лёгкая ступенька между блоками.
+   Раньше вход шёл 0.7 с / 18 px, а остальные экраны — двумя анимациями сразу (обёртка 0.32 с + блоки 0.6 с). */
+:root{--ease-out:cubic-bezier(.2,.8,.2,1)}
+@keyframes ordoRise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+.rise{animation:ordoRise .45s var(--ease-out) backwards}
+#loginDemo.demo-attn{animation:ordoRise .45s var(--ease-out) .24s backwards,demoPulse 1.5s ease .9s 3}
+.vin{animation:none}
+.vin>*{animation:ordoRise .45s var(--ease-out) backwards}
+.vin>*:nth-child(2){animation-delay:.04s}.vin>*:nth-child(3){animation-delay:.08s}.vin>*:nth-child(4){animation-delay:.12s}.vin>*:nth-child(n+5){animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){.rise,.vin>*{animation:none!important}}
+/* ordo-202 touch: интерфейс не выделяется долгим нажатием (вылезало «Copy / Look Up / Translate»), поля ввода и заметки — по-прежнему выделяются */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable="true"],.selectable{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .auth h1{font-size:clamp(30px,8.6vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:750}
 .achv-list{gap:0;margin-top:12px;background:var(--bg2);border:1px solid var(--hair);border-radius:18px;overflow:hidden}
 .achv-list .achv{background:none;border:0;border-radius:0;box-shadow:none;padding:11px 14px;border-bottom:1px solid var(--hair)}
