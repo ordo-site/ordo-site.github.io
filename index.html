@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-202-calm';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-204-apple';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2736,6 +2736,55 @@ input,textarea,[contenteditable="true"],.selectable{-webkit-user-select:text;use
 .achv-list .achv-bar{height:3px;margin-top:8px}
 .achv-list .achv.earned .achv-bar,.achv-list .achv.earned .achv-cond{display:none}
 .achv-list .achv-cond{font-size:12.5px;margin-top:2px}
+/* ordo-203 redesign: чище и ровнее. Без звёзд на фоне, один ритм отступов, очередь — обычный ровный список вместо «шкалы-перспективы»,
+   спокойные заголовки, крупные зоны нажатия, акцент только у «вашего» места. Откат: удалить этот блок. */
+body:not(.light)::after{display:none}
+body:not(.light){background:var(--bg)}
+:root{--bg:#0B0B0D;--surface:#141417;--field:#0F0F12;--edge:rgba(255,255,255,.07);--edge-strong:rgba(255,255,255,.14)}
+.wrap{padding-left:20px;padding-right:20px}
+.hero,.stitle,.auth h1{font-weight:700;letter-spacing:-.028em;line-height:1.12}
+.hero{font-size:clamp(28px,8vw,34px)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ter)}
+.body2{color:var(--sec);font-size:15px}
+.qrow.qp,.qrow{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;margin-bottom:8px;min-height:58px;gap:12px;opacity:1}
+.qrow.qp .qnum,.qrow .qnum{width:34px;height:34px;border-radius:50%;background:var(--fill);color:var(--sec);font-family:var(--font);font-size:14px;font-weight:700}
+.qp0 .qname,.qp1 .qname,.qp2 .qname,.qp3 .qname,.qp4 .qname,.qrow .qname{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;line-height:1.25}
+.qp1,.qp2,.qp3,.qp4{opacity:1}
+.qrow.qp.cur .qname,.qrow.cur .qname{color:var(--text)}
+.qrow.qp.me .qname,.qrow.me .qname{color:var(--accent)}
+.qrow.me,.qrow.qp.me{border-color:var(--accent);background:var(--accent-soft)}
+.qrow.me .qnum,.qrow.qp.me .qnum{background:var(--accent);color:var(--accent-ink)}
+.qrow.cur{border-color:var(--edge-strong)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em}
+.mecard,.nextcard{border-radius:20px;padding:18px;margin-top:20px}
+.row{min-height:56px;padding:14px 16px}
+.stat-card{border-radius:18px}
+.btn{min-height:54px;border-radius:16px;font-weight:600}
+.tabbar-in{padding-top:6px}
+.tab{min-height:50px}
+.topbar-in{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+.sec{margin-top:26px}
+.me-big{font-family:var(--font);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.auth h1{font-weight:700;letter-spacing:-.03em}
+/* ordo-204 apple: палитра и группы как в «Настройках» iPhone — чёрный фон, серые группы, один синий акцент; списки — одной карточкой со строками;
+   на экране меньше отдельных блоков (достижения и заметки свёрнуты). Откат: удалить этот блок. */
+:root{--bg:#000;--bg2:#1C1C1E;--surface:#1C1C1E;--field:#2C2C2E;--edge:rgba(255,255,255,.06);--hair:rgba(255,255,255,.09);--sec:rgba(235,235,245,.62);--ter:rgba(235,235,245,.42)}
+body.light{--bg:#F2F2F7;--bg2:#fff;--surface:#fff;--field:#F2F2F7}
+.qlist{background:var(--surface);border:1px solid var(--edge);border-radius:20px;overflow:hidden}
+.qlist .qrow,.qlist .qrow.qp{background:none;border:0;border-radius:0;margin:0;border-bottom:1px solid var(--hair);min-height:60px}
+.qlist .qrow:last-child{border-bottom:0}
+.qlist .qrow.me,.qlist .qrow.qp.me{background:var(--accent-soft);border-color:var(--hair)}
+.qlist .qrow:active{transform:none;background:var(--fill)}
+.stat-card,.rows,.mecard,.nextcard,.auth .login-card{border-radius:20px}
+.stat-card{padding:16px}
+.hist-fold{background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:0 16px}
+.hist-fold[open]{padding-bottom:16px}
+.hist-sum{min-height:56px}
+.notes-fold{margin-top:14px}
+.achv-fold .achv-list{margin-top:14px}
+.achv-fold .achv-list{background:none;border:0;border-radius:0;margin-top:8px}
+.achv-fold .achv-list .achv{padding-left:0;padding-right:0}
+.hist-fold .hist-sum{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}
 </style>
 </head>
 <body>
@@ -3653,7 +3702,7 @@ const Auth = {
           </form>
         </div>
         <button class="btn btn-q demo-attn" id="loginDemo" type="button">Посмотреть демо</button>
-        <p class="tiny" style="margin-top:10px;text-align:center">Демо: вымышленная группа, без регистрации.</p>
+        <p class="tiny rise" style="margin-top:10px;text-align:center;animation-delay:.28s">Демо: вымышленная группа, без регистрации.</p>
         <div class="foot rise" style="animation-delay:.28s">
           <p class="tiny">Войдите по логину или почте. Впервые здесь? Попросите у старосты ссылку-приглашение.</p>
           <p class="tiny" style="margin-top:12px"><a href="#" id="loginForgot">Забыли пароль?</a><span style="margin:0 10px">·</span><a href="https://t.me/mediocreep" target="_blank" rel="noopener" id="loginSupport">Поддержка</a></p>
@@ -4585,10 +4634,10 @@ const Check = {
     return `<div class="sec"><div class="eyebrow" style="margin-bottom:10px">Чек-лист дежурства</div>
       <div class="rows" style="padding:0 16px">${Check.ITEMS.map(([k, label]) =>
         `<label class="check-row"><input type="checkbox" data-check="${k}"${items[k] ? ' checked' : ''}${editable ? '' : ' disabled'}><span>${esc(label)}</span></label>`).join('')}</div>
-      <div class="eyebrow" style="margin:18px 0 8px">Заметки</div>
-      <div id="CheckNotes">${Check.notesHTML()}</div>
+      <details class="hist-fold notes-fold" style="margin-top:14px"${(Check.get(key).notes || []).length ? ' open' : ''}><summary class="hist-sum"><span class="hist-title">Заметки</span></summary>
+      <div id="CheckNotes" style="margin-top:10px">${Check.notesHTML()}</div>
       ${editable ? `<div class="field" style="margin-top:12px"><input class="inp" id="CheckNoteIn" maxlength="200" autocomplete="off" placeholder="Заметка к дежурству…"></div>
-      <div style="margin-top:10px"><button class="btn btn-q" id="CheckNoteBtn">Оставить заметку</button></div>` : ''}</div>`;
+      <div style="margin-top:10px"><button class="btn btn-q" id="CheckNoteBtn">Оставить заметку</button></div>` : ''}</details></div>`;
   },
   bind(now){
     if(!now) return;
@@ -4776,15 +4825,15 @@ const Achv = {
     const badges = Achv.badges(log, personId);
     const earned = badges.filter(x => x.earned).length;
     const pct = Math.round(earned / badges.length * 100);
-    return `<div class="sec"><div class="eyebrow" style="margin-bottom:10px">Достижения — ${earned} из ${badges.length} получено · Серия: ${st}</div>
-      <div class="achv-top"><span class="achv-cond" style="margin:0">Общий прогресс</span><span class="achv-prog">${pct}%</span></div>
+    return `<details class="sec hist-fold achv-fold"><summary class="hist-sum"><span class="hist-title">Достижения</span><span class="tiny">${earned} из ${badges.length} · серия ${st}</span></summary>
+      <div class="achv-top" style="margin-top:12px"><span class="achv-cond" style="margin:0">Общий прогресс</span><span class="achv-prog">${pct}%</span></div>
       <div class="achv-bar" style="height:6px;margin-top:8px"><i style="width:${pct}%"></i></div>
       <div class="achv-list">${badges.map(b => {
         const bpct = b.total ? Math.round(b.done / b.total * 100) : 0;
         return `<div class="achv${b.earned ? ' earned' : ''}">
           <div class="achv-top"><b>${b.earned ? '✓ ' : ''}${esc(b.name)}</b><span class="achv-prog">${esc(b.progress)}</span></div>
           <div class="achv-cond">${esc(b.cond)}</div><div class="achv-bar"><i style="width:${bpct}%"></i></div></div>`;
-      }).join('')}</div></div>`;
+      }).join('')}</div></details>`;
   }
 };
 const Authz = {
