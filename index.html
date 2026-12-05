@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-206-support';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-208-calm-lists';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2825,6 +2825,18 @@ body.sp-open .screen{padding-bottom:0}
 .tcard.big{padding:18px 16px;gap:18px}
 .tcard.big .tava{width:92px;height:92px}
 .tcard.big .tname{font-size:19px}
+/* ordo-207: убрана синяя плашка над активной вкладкой — активную показывают цвет иконки и подпись. */
+.tab.on::before{display:none}
+.tab.on span{color:var(--text)}
+/* ordo-208 calm lists: меньше шума на плотных экранах (Группа, Волонтёрство), мягче предупреждение в светлой теме. Откат: удалить блок. */
+#pList .linkbtn{background:none!important;border:0!important;box-shadow:none!important;padding:6px 10px!important;min-height:0;font-size:14px;font-weight:600;color:var(--sec)}
+#pList .linkbtn.danger{color:var(--red)!important}
+#pList .tag.red{background:none;border:1px solid var(--hair);color:var(--ter)}
+main [data-vs]{flex:none!important;width:auto!important;min-height:40px!important;padding:0 20px;background:var(--accent);color:var(--accent-ink);font-size:15px}
+main div:has(> [data-vmo]){flex-direction:row!important;flex-wrap:wrap}
+main [data-vmo],main [data-vmc],main [data-vmx]{width:auto!important;flex:1 1 auto;min-height:40px!important;padding:0 14px;font-size:14px}
+body.light .notice.warn{background:#FFF4E0;border:1px solid #F2D9A6;color:#8A5A00}
+body.light .notice.warn .linkbtn{color:#8A5A00;font-weight:700}
 </style>
 </head>
 <body>
