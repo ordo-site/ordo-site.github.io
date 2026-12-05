@@ -11,7 +11,7 @@
 <meta name="author" content="Дамир Таджиев">
 <meta name="copyright" content="© 2026 Дамир Таджиев. Все права защищены.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMDAwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIgMCkiPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE1IiByeD0iNy41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODIiIGN5PSIzMC41IiByPSI3LjUiIGZpbGw9IiM0ZDk0ZmYiLz48cmVjdCB4PSIxOCIgeT0iNDQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjE4IiB5PSI2NSIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE1IiByeD0iNy41IiBmaWxsPSIjZmZmIi8+PC9nPjwvc3ZnPg==">
-<meta name="theme-color" content="#090A0C">
+<meta name="theme-color" content="#050812">
 <meta name="description" content="Ordo — дежурство без лишнего. Очередь дежурств для студенческих групп: назначения, отметки и история.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ordo">
@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-204-apple';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-205-navy';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2785,6 +2785,19 @@ body.light{--bg:#F2F2F7;--bg2:#fff;--surface:#fff;--field:#F2F2F7}
 .achv-fold .achv-list{background:none;border:0;border-radius:0;margin-top:8px}
 .achv-fold .achv-list .achv{padding-left:0;padding-right:0}
 .hist-fold .hist-sum{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}
+/* ordo-205: тёмно-синий фон со звёздами (только в тёмной теме), светлая тема снова доступна («Оформление» в Профиле),
+   перетаскивание очереди без двоения строк, ссылки на входе в одну строку. Откат: удалить этот блок. */
+html{background:var(--bg)}
+body:not(.light){background:transparent}
+body:not(.light)::after{display:block}
+:root{--bg:#050812;--bg2:#0D1322;--surface:#0D1322;--field:#0A101D;--sheet:#101728;--bar:rgba(5,8,18,.84);--edge:rgba(150,175,255,.09);--hair:rgba(150,175,255,.11);--edge-strong:rgba(150,175,255,.2)}
+body.light{--bg:#F2F2F7;--bg2:#fff;--surface:#fff;--field:#F2F2F7;--sheet:#fff;--bar:rgba(242,242,247,.88);--edge:rgba(0,0,0,.08);--hair:rgba(0,0,0,.1);--edge-strong:rgba(0,0,0,.16)}
+.s-drag,.sortable-fallback{background:var(--bg2)!important;border:1px solid var(--edge-strong)!important;border-radius:16px!important;opacity:1!important;box-shadow:var(--shadow)!important;z-index:60}
+.s-ghost{opacity:1!important;background:var(--accent-soft)!important}
+.s-ghost>*{opacity:.45}
+.loginlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+.auth .loginlinks a{color:var(--sec)!important;font-weight:500;text-decoration:none}
+.loginlinks a:active{color:var(--text)}
 </style>
 </head>
 <body>
@@ -2868,7 +2881,7 @@ let _userNav = false; /* true once the user picks a tab during boot: boot must n
 
 /* ---------------- theme ---------------- */
 const Theme = {
-  apply(t){ const next = 'dark';
+  apply(t){ const next = (t === 'light') ? 'light' : 'dark';
     document.body.classList.toggle('light', next==='light');
     try{ localStorage.setItem('dutysite-theme', next); }catch(_){}
     const meta = document.querySelector('meta[name=theme-color]'); if(meta) meta.content = next==='light' ? '#F5F5F7' : '#090A0C';
@@ -3473,10 +3486,6 @@ const Store = {
       }catch(_){ /* без ролей профилей тег преподавателя просто не покажется */ }
     }
     if(!m.error) (m.data || []).forEach(x => { if(x.user_id) S.memberRoles[x.user_id] = x.role; });
-    if(isLeader()){
-      const cc = await db.rpc('get_group_claim_codes', { p_group_id: gid });
-      if(!cc.error) (cc.data || []).forEach(c => { const x = S.people.find(q => q.id === c.person_id); if(x) x.claim_code = c.claim_code; });
-    }
     S.state = s.data?.state || {};
     S.stateVer = s.data?.updated_at || null;
     if(!Array.isArray(S.state.queue) || !S.state.queue.length) S.state.queue = S.people.map(x => x.id);
@@ -3705,8 +3714,7 @@ const Auth = {
         <p class="tiny rise" style="margin-top:10px;text-align:center;animation-delay:.28s">Демо: вымышленная группа, без регистрации.</p>
         <div class="foot rise" style="animation-delay:.28s">
           <p class="tiny">Войдите по логину или почте. Впервые здесь? Попросите у старосты ссылку-приглашение.</p>
-          <p class="tiny" style="margin-top:12px"><a href="#" id="loginForgot">Забыли пароль?</a><span style="margin:0 10px">·</span><a href="https://t.me/mediocreep" target="_blank" rel="noopener" id="loginSupport">Поддержка</a></p>
-          <p class="tiny" style="margin-top:16px"><a href="#" id="loginDocs">Документы</a></p>
+          <p class="tiny loginlinks"><a href="#" id="loginForgot">Забыли пароль?</a><a href="https://t.me/mediocreep" target="_blank" rel="noopener" id="loginSupport">Поддержка</a><a href="#" id="loginDocs">Документы</a></p>
           <p class="tiny" style="margin-top:26px">© 2026 Дамир Таджиев · Ordo</p>
         </div>
       </div>
@@ -6193,10 +6201,14 @@ function initQueueSort(){
     handle: '.qgrip',
     ghostClass: 's-ghost',
     dragClass: 's-drag',
+    forceFallback: true,
+    fallbackClass: 's-drag',
+    fallbackOnBody: true,
+    fallbackTolerance: 3,
     scroll: false, /* автоскролл свой: колесико во время нативного DnD браузер не отдаёт странице */
     onStart(){ edgeStop(); if(window.__ptrCancel) window.__ptrCancel(); },
     onMove(evt){
-      const y = evt && evt.originalEvent && evt.originalEvent.clientY;
+      const oe = evt && evt.originalEvent; const y = oe && ((oe.touches && oe.touches[0]) ? oe.touches[0].clientY : oe.clientY);
       const zone = 110;
       const dir = (typeof y === 'number') ? (y < zone ? -1 : (y > window.innerHeight - zone ? 1 : 0)) : 0;
       if(dir !== edgeDir){
@@ -6727,6 +6739,7 @@ function vProfile(){
     (me && !S.demo) || S.demo ? `<button class="row" id="pfQr"><div class="grow"><b>QR на дверь</b></div><span class="chev">›</span></button>` : '',
     `<button class="row" id="pfVol"><div class="grow">Волонтёрство</div><span class="chev">›</span></button>`,
     `<button class="row" id="pfAbout"><div class="grow">О проекте</div><span class="chev">›</span></button>`,
+    `<button class="row" id="pfTheme"><div class="grow">Оформление</div><span class="sub" id="pfThemeVal" style="margin:0 8px 0 0">${document.body.classList.contains('light') ? 'Светлое' : 'Тёмное'}</span><span class="chev">›</span></button>`,
     `<button class="row" id="pfOut"><div class="grow" style="color:var(--red)">Выйти</div></button>`
   ].join('');
   /* ordo-161: поиск и фильтр по истории. База — те же последние 10 записей,
@@ -6801,6 +6814,7 @@ function vProfile(){
   const pqr = $('#pfQr'); if(pqr) pqr.onclick = () => { S.view = 'qr'; render(); };
   const vl = $('#pfVol'); if(vl) vl.onclick = () => { S.view = 'vol'; render(); };
   $('#pfAbout').onclick = () => openAboutSheet();
+  $('#pfTheme').onclick = () => { Theme.toggle(); const v = $('#pfThemeVal'); if(v) v.textContent = document.body.classList.contains('light') ? 'Светлое' : 'Тёмное'; };
   $('#pfOut').onclick = () => confirmBox('Выйти?', 'Придётся войти заново.', 'Выйти', () => Auth.logout(), true);
   histRender();
   const hq = $('#histQ'); if(hq) hq.oninput = () => { S._histQ = hq.value; histRender(); };
@@ -7016,18 +7030,10 @@ function renderFirstRun(){
 function renderNoGroup(){
   root.innerHTML = `<div class="auth"><div class="wrap">
     <div class="eyebrow rise">Подключение</div>
-    <h1 class="rise" style="font-size:40px;font-weight:800;letter-spacing:-.02em;margin:10px 0">Найдём твою<br>группу</h1>
-    <p class="body2 rise">Если администратор уже добавил тебя в состав — введи персональный код подключения.</p>
-    <div class="rise" style="margin-top:22px"><button class="btn btn-p" id="clBtn">У меня есть код</button>
-    <button class="btn btn-q" id="ngOut" style="width:100%;margin-top:10px">Выйти</button></div>
-    <p class="tiny rise" style="margin-top:16px">Код одноразовый. Очередь, долги и история сохранятся.</p></div></div>`;
+    <h1 class="rise" style="margin:10px 0">Вас нет в составе группы</h1>
+    <p class="body2 rise">Староста или администратор могли убрать вас из списка. Попросите у старосты новую ссылку-приглашение и откройте её на этом телефоне.</p>
+    <div class="rise" style="margin-top:22px"><button class="btn btn-q" id="ngOut" style="width:100%">Выйти</button></div></div></div>`;
   $('#ngOut').onclick = () => Auth.logout();
-  $('#clBtn').onclick = () => promptBox('Подключение', 'Персональный код', 'Подключить', code =>
-    run(async () => {
-      const r = await db.rpc('claim_person', { p_claim_code:code });
-      if(r.error) throw r.error;
-      toast('Профиль подключён'); await Store.loadUser();
-    }));
 }
 
 function renderNoTeacherGroups(){
