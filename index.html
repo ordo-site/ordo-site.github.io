@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Ordo · © 2026 Дамир Таджиев (@mediocreep). Все права защищены.
+  Ordo · © 2026 Дамир Таджиев. Все права защищены.
   Проприетарный код и дизайн: копирование, форк, ребрендинг, повторная публикация и выдача за свой
   без письменного разрешения правообладателя запрещены.
 -->
@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-205-navy';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-206-support';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2798,6 +2798,33 @@ body.light{--bg:#F2F2F7;--bg2:#fff;--surface:#fff;--field:#F2F2F7;--sheet:#fff;-
 .loginlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
 .auth .loginlinks a{color:var(--sec)!important;font-weight:500;text-decoration:none}
 .loginlinks a:active{color:var(--text)}
+/* ordo-206 support chat: пузыри, поле ввода, бейдж; крупная аватарка автора. Откат: удалить блок и функцию vSupport. */
+body.sp-open .tabbar{display:none}
+body.sp-open .screen{padding-bottom:0}
+.sp-head{display:flex;align-items:center;gap:12px;margin-top:4px}
+.sp-title{margin:0;font-size:26px}
+.sp-wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 170px)}
+.sp-list{flex:1;display:flex;flex-direction:column;gap:6px;padding:16px 0 10px}
+.sp-m{display:flex;flex-direction:column;max-width:84%}
+.sp-m.me{align-self:flex-end;align-items:flex-end}
+.sp-m.them{align-self:flex-start;align-items:flex-start}
+.sp-b{padding:10px 14px;border-radius:20px;font-size:16px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.sp-m.me .sp-b{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px}
+.sp-m.them .sp-b{background:var(--surface);border:1px solid var(--edge);border-bottom-left-radius:6px}
+.sp-t{font-size:11px;color:var(--ter);margin:3px 6px 0}
+.sp-day{align-self:center;font-size:12px;color:var(--ter);margin:12px 0 4px}
+.sp-empty{color:var(--ter);font-size:15px;line-height:1.45;text-align:center;margin:40px 20px}
+.sp-bar{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg) 24%)}
+.sp-in{flex:1;min-width:0;resize:none;max-height:120px;min-height:44px;box-sizing:border-box;border-radius:22px;padding:11px 16px;border:1px solid var(--edge-strong);background:var(--field);color:var(--text);font:inherit;font-size:16px;line-height:1.3;outline:none}
+.sp-in:focus{border-color:var(--accent)}
+.sp-send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sp-send:disabled{opacity:.4}
+.sp-badge{flex:none;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:8px}
+.sp-badge.hidden{display:none}
+.sp-inbox{margin-top:16px}
+.tcard.big{padding:18px 16px;gap:18px}
+.tcard.big .tava{width:92px;height:92px}
+.tcard.big .tname{font-size:19px}
 </style>
 </head>
 <body>
@@ -2925,7 +2952,6 @@ const ICON = {
   chat:'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.3-7 8-7s7 2.5 8 7"/></svg>'
 };
-const SUPPORT_URL = 'https://t.me/mediocreep'; /* ordo-133: Telegram @mediocreep — официальный канал связи сайта */
 const MARK = '<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#000"/><g transform="translate(-2 0)"><rect x="18" y="23" width="52" height="15" rx="7.5" fill="#fff"/><circle cx="82" cy="30.5" r="7.5" fill="#4d94ff"/><rect x="18" y="44" width="48" height="15" rx="7.5" fill="#fff"/><rect x="18" y="65" width="32" height="15" rx="7.5" fill="#fff"/></g></svg>';
 
 /* ---------------- auth error text ---------------- */
@@ -3714,7 +3740,7 @@ const Auth = {
         <p class="tiny rise" style="margin-top:10px;text-align:center;animation-delay:.28s">Демо: вымышленная группа, без регистрации.</p>
         <div class="foot rise" style="animation-delay:.28s">
           <p class="tiny">Войдите по логину или почте. Впервые здесь? Попросите у старосты ссылку-приглашение.</p>
-          <p class="tiny loginlinks"><a href="#" id="loginForgot">Забыли пароль?</a><a href="https://t.me/mediocreep" target="_blank" rel="noopener" id="loginSupport">Поддержка</a><a href="#" id="loginDocs">Документы</a></p>
+          <p class="tiny loginlinks"><a href="#" id="loginForgot">Забыли пароль?</a><a href="#" id="loginDocs">Документы</a></p>
           <p class="tiny" style="margin-top:26px">© 2026 Дамир Таджиев · Ordo</p>
         </div>
       </div>
@@ -3727,8 +3753,6 @@ const Auth = {
     $('#brandAuth').addEventListener('click', easterTap);
     $('#loginDocs').onclick = e => { e.preventDefault(); Docs.open(); };
     $('#loginForgot').onclick = e => { e.preventDefault(); Auth.forgotSheet(); };
-    /* ordo-133: «Поддержка» — настоящая ссылка на Telegram @mediocreep (в href выше);
-       mailto: SUPPORT_URL в голом браузере без почтового клиента молча ничего не делал */
     const pw = $('#pw');
     $('#pwEye').onclick = e => {
       const show = pw.type === 'password';
@@ -5526,6 +5550,7 @@ function aoaToRows(aoa){
 
 /* ---------------- shell ---------------- */
 function shell(content, active){
+  document.body.classList.toggle('sp-open', S.view === 'support');
   S._activeTab = active || null; /* ordo-132: какая вкладка подсвечена; подстраницы (vol/admin) — не вкладки */
   /* ordo-166: фоновая перерисовка того же экрана (realtime, обновление данных)
      не должна заново проигрывать анимацию входа — иначе главная «моргает»
@@ -5537,7 +5562,7 @@ function shell(content, active){
   const tabs = [['home','Главная',ICON.home],['queue','Очередь',ICON.queue]];
   tabs.push(['profile','Профиль',ICON.user]);
   const short = (S.profile?.display_name || S.user?.email || '').split('@')[0];
-  const _titles = { home:'Главная', queue:'Очередь', people:'Группа', requests:'Обращения', profile:'Профиль', admin:'Администрирование', vol:'Волонтёрство', qr:'QR на дверь' };
+  const _titles = { home:'Главная', queue:'Очередь', people:'Группа', requests:'Обращения', support:'Поддержка', profile:'Профиль', admin:'Администрирование', vol:'Волонтёрство', qr:'QR на дверь' };
   document.title = (_titles[S.view] || 'Ordo') + ' · Ordo';
   root.innerHTML = `
   <div class="topbar"><div class="topbar-in">
@@ -6294,18 +6319,151 @@ function bindPeopleRows(){
   document.querySelectorAll('[data-wo]').forEach(b => b.onclick = () => People.writeoff(b.dataset.wo));
 }
 
+/* ---------------- support chat (ordo-206): чат поддержки внутри сайта ---------------- */
+const Support = {
+  thread: null, threadName: '', msgs: [], inbox: [], timer: 0, draft: '', sending: false, _first: true,
+  isAdmin(){ return !S.demo && S.profile?.role === 'admin'; },
+  uid(){ return Support.isAdmin() ? Support.thread : S.user?.id; },
+  open(){
+    Support.thread = null; Support.threadName = ''; Support.msgs = []; Support.draft = ''; Support._first = true;
+    if(S.demo) Support.msgs = [{ id:1, from_staff:true, body:'Здравствуйте! Это демо чата поддержки. В настоящем Ordo здесь переписка с разработчиками: пишите, если что-то сломалось или есть идея.', created_at:new Date().toISOString() }];
+    S.view = 'support'; render(); window.scrollTo(0, 0);
+  },
+  back(){
+    if(Support.isAdmin() && Support.thread){ Support.thread = null; Support.threadName = ''; Support.msgs = []; Support._first = true; render(); return; }
+    S.view = 'profile'; render(); window.scrollTo(0, 0);
+  },
+  async refreshBadge(){
+    try{
+      if(S.demo || !db) return;
+      const { data } = await db.rpc('support_unread');
+      const b = document.getElementById('spBdg'); if(!b) return;
+      const n = Number(data) || 0;
+      b.textContent = n > 9 ? '9+' : String(n); b.classList.toggle('hidden', n <= 0);
+    }catch(_){}
+  },
+  async loadInbox(){
+    const { data, error } = await db.rpc('support_threads');
+    if(error) throw error;
+    Support.inbox = data || [];
+  },
+  paintInbox(){
+    const el = document.getElementById('spInbox'); if(!el) return;
+    if(!Support.inbox.length){ el.innerHTML = '<p class="sp-empty">Пока никто не писал.</p>'; return; }
+    el.innerHTML = '<div class="rows">' + Support.inbox.map(t => `<button class="row sp-row" data-th="${esc(t.thread_user_id)}" data-nm="${esc(t.display_name || '')}"><div class="grow"><b>${esc(t.display_name || 'Без имени')}</b><div class="sub">${t.last_from_staff ? 'Вы: ' : ''}${esc(String(t.last_body || '').slice(0, 80))}</div></div><span class="tiny" style="margin-right:8px">${esc(fmt(t.last_at))}</span>${t.unread > 0 ? `<span class="sp-badge">${t.unread > 9 ? '9+' : t.unread}</span>` : ''}<span class="chev">›</span></button>`).join('') + '</div>';
+    el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
+      Support.thread = b.dataset.th; Support.threadName = b.dataset.nm; Support.msgs = []; Support._first = true; render(); window.scrollTo(0, 0);
+    });
+  },
+  paintList(stick){
+    const el = document.getElementById('spList'); if(!el) return;
+    const admin = Support.isAdmin();
+    const near = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 140);
+    if(!Support.msgs.length){
+      el.innerHTML = `<p class="sp-empty">${admin ? 'Сообщений пока нет.' : 'Напишите нам: что-то сломалось, есть идея или вопрос. Ответ придёт сюда же.'}</p>`;
+      return;
+    }
+    let day = '', out = '';
+    Support.msgs.forEach(m => {
+      const d = new Date(m.created_at);
+      const dk = isNaN(d) ? '' : d.toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
+      if(dk && dk !== day){ day = dk; out += `<div class="sp-day">${esc(dk)}</div>`; }
+      const mine = admin ? m.from_staff : !m.from_staff;
+      const tm = isNaN(d) ? '' : d.toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
+      const who = (!admin && m.from_staff) ? 'Поддержка · ' : '';
+      out += `<div class="sp-m ${mine ? 'me' : 'them'}"><div class="sp-b">${esc(m.body)}</div><div class="sp-t">${who}${esc(tm)}</div></div>`;
+    });
+    el.innerHTML = out;
+    if(stick || near) window.scrollTo(0, document.documentElement.scrollHeight);
+  },
+  async poll(){
+    if(S.view !== 'support'){ clearInterval(Support.timer); Support.timer = 0; return; }
+    if(S.demo || !db || document.hidden || Support.sending) return;
+    try{
+      if(Support.isAdmin() && !Support.thread){ await Support.loadInbox(); Support.paintInbox(); return; }
+      const uid = Support.uid(); if(!uid) return;
+      const last = Support.msgs.length ? Support.msgs[Support.msgs.length - 1].id : 0;
+      const { data, error } = await db.from('support_messages').select('id,sender_id,from_staff,body,created_at').eq('thread_user_id', uid).gt('id', last).order('id');
+      if(error || !data || !data.length) return;
+      const have = new Set(Support.msgs.map(m => m.id));
+      data.forEach(m => { if(!have.has(m.id)) Support.msgs.push(m); });
+      Support.paintList(false);
+      db.rpc('support_mark_read', { p_thread: uid });
+    }catch(_){}
+  },
+  async send(){
+    const inp = document.getElementById('spIn'); if(!inp || Support.sending) return;
+    const body = (inp.value || '').trim(); if(!body) return;
+    if(body.length > 2000){ toast('Не больше 2000 символов'); return; }
+    const btn = document.getElementById('spSend');
+    Support.sending = true; if(btn) btn.disabled = true;
+    try{
+      if(S.demo){
+        Support.msgs.push({ id:Date.now(), from_staff:false, body, created_at:new Date().toISOString() });
+        inp.value = ''; Support.draft = ''; inp.style.height = ''; Support.paintList(true);
+        toast('Демо: сообщения никуда не уходят'); return;
+      }
+      const uid = Support.uid(); if(!uid || !db) throw new Error('no_thread');
+      const { data, error } = await db.from('support_messages').insert({ thread_user_id: uid, sender_id: S.user.id, from_staff: Support.isAdmin(), body }).select('id,sender_id,from_staff,body,created_at').single();
+      if(error) throw error;
+      Support.msgs.push(data);
+      inp.value = ''; Support.draft = ''; inp.style.height = '';
+      Support.paintList(true);
+    }catch(e){
+      toast(/rate_limited/.test(String((e && e.message) || e)) ? 'Слишком часто, подождите минуту' : 'Не отправилось. Проверьте интернет');
+    }finally{
+      Support.sending = false; if(btn) btn.disabled = false;
+    }
+  }
+};
+async function vSupport(){
+  const admin = Support.isAdmin();
+  const inbox = admin && !Support.thread;
+  const title = inbox ? 'Обращения' : (admin ? (Support.threadName || 'Чат') : 'Поддержка');
+  const sendIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  shell(`<div class="sp-head"><button class="backbtn" id="spBack" aria-label="Назад" type="button">‹</button><h1 class="stitle sp-title">${esc(title)}</h1></div>` +
+    (inbox
+      ? `<div id="spInbox" class="sp-inbox"><p class="sp-empty">Загрузка…</p></div>`
+      : `<div class="sp-wrap"><div id="spList" class="sp-list"></div><div class="sp-bar"><textarea id="spIn" class="sp-in" rows="1" maxlength="2000" placeholder="Сообщение…" enterkeyhint="send" autocomplete="off"></textarea><button class="sp-send" id="spSend" type="button" aria-label="Отправить">${sendIc}</button></div></div>`), 'profile');
+  document.getElementById('spBack').onclick = () => Support.back();
+  if(!Support.timer) Support.timer = setInterval(() => Support.poll(), 4000);
+  if(inbox){
+    Support.paintInbox();
+    try{ if(!S.demo && db){ await Support.loadInbox(); Support.paintInbox(); } }catch(_){ const el = document.getElementById('spInbox'); if(el) el.innerHTML = '<p class="sp-empty">Не удалось загрузить. Потяните вниз, чтобы обновить.</p>'; }
+    return;
+  }
+  const inp = document.getElementById('spIn');
+  inp.value = Support.draft || '';
+  const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; };
+  grow();
+  inp.addEventListener('input', () => { Support.draft = inp.value; grow(); });
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches){ e.preventDefault(); Support.send(); } });
+  document.getElementById('spSend').onclick = () => Support.send();
+  Support.paintList(Support._first);
+  if(!S.demo && db){
+    try{
+      const uid = Support.uid();
+      if(uid){
+        const { data, error } = await db.from('support_messages').select('id,sender_id,from_staff,body,created_at').eq('thread_user_id', uid).order('created_at', { ascending:true }).order('id', { ascending:true }).limit(300);
+        if(!error){ Support.msgs = data || []; Support.paintList(Support._first); db.rpc('support_mark_read', { p_thread: uid }); }
+      }
+    }catch(_){}
+  }
+  Support._first = false;
+}
+
 /* ---------------- requests view (bug #4) ---------------- */
 async function vRequests(){
   const staff = isStaff();
   let list = document.getElementById('rqList');
   if(!list){
     shell(`<h1 class="stitle" style="margin-top:4px">Обращения</h1>
-      <div class="rows" style="margin-top:16px"><div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><div class="grow"><b>Обратная связь</b><div class="sub">Что-то сломалось или есть идея — напишите в Telegram.</div></div><button class="btn btn-p" id="fbMail" style="min-height:44px">Написать в Telegram</button></div></div>
+      <div class="rows" style="margin-top:16px"><div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><div class="grow"><b>Обратная связь</b><div class="sub">Что-то сломалось или есть идея — напишите нам прямо здесь.</div></div><button class="btn btn-p" id="fbMail" style="min-height:44px">Написать в поддержку</button></div></div>
       ` +
       (staff ? `<div id="rqBody"><div class="eyebrow" style="margin:20px 0 4px">Заявки · ожидают решения</div><div id="rqList"></div></div>`
              : (!S.demo && isLeader()) ? `<div id="rqBody"><div class="eyebrow" style="margin:28px 0 4px">Мои заявки</div><div id="rqList"></div></div>` : ''), 'profile');
     const fbBtn = document.getElementById('fbMail');
-    if(fbBtn) fbBtn.onclick = () => { location.href = SUPPORT_URL; };
+    if(fbBtn) fbBtn.onclick = () => Support.open();
     list = document.getElementById('rqList');
     if(!list) return; /* студент: только обратная связь, секции заявок нет */
   }
@@ -6668,7 +6826,7 @@ const Team = {
     /* ordo-168: открывается внутри уже открытой шторки (sheetSwap) —
        backdrop не дёргается; «Назад» возвращает в «О проекте». */
     const w = sheetSwap(`<div class="sheet-head"><button class="backbtn" id="tmBack" aria-label="Назад к «О проекте»">‹</button><h3>Команда</h3></div>
-    <div class="team2" style="margin-top:14px"><div class="tcard"><img class="tava" alt="Дамир Таджиев" src="img/team-damir.jpg" onerror="this.outerHTML='<div class=\'tava ini\'>ДТ</div>'"><div><div class="tname"><span aria-hidden="true">𝔇𝔞𝔪𝔦𝔯</span><span class="sr-only">Дамир Таджиев</span></div><div class="trole">Автор сайта</div></div></div><div class="tcard"><img class="tava" alt="Алексей Дергалёв" src="img/team-alex.jpg" onerror="this.outerHTML='<div class=\'tava ini\'>АД</div>'"><div><div class="tname">Алексей Дергалёв</div><div class="trole">Глава старост</div></div></div><div class="tcard"><div class="tava ini" aria-hidden="true">РЩ</div><div><div class="tname">Роман Щербаков</div><div class="trole">Разработчик</div></div></div></div>
+    <div class="team2" style="margin-top:14px"><div class="tcard big"><img class="tava" alt="Дамир Таджиев" src="data:image/jpeg;base64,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" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'tava ini',textContent:'ДТ'}))"><div><div class="tname"><span aria-hidden="true">𝔇𝔞𝔪𝔦𝔯</span><span class="sr-only">Дамир Таджиев</span></div><div class="trole">Автор сайта</div></div></div><div class="tcard"><img class="tava" alt="Алексей Дергалёв" src="img/team-alex.jpg" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'tava ini',textContent:'АД'}))"><div><div class="tname">Алексей Дергалёв</div><div class="trole">Глава старост</div></div></div><div class="tcard"><div class="tava ini" aria-hidden="true">РЩ</div><div><div class="tname">Роман Щербаков</div><div class="trole">ХЕЛПЕР</div></div></div></div>
     <div class="actions"><button class="btn btn-p" id="tmOk">Закрыть</button></div>`);
     w.querySelector('#tmBack').onclick = () => openAboutSheet();
     w.querySelector('#tmOk').onclick = closeSheet;
@@ -6685,14 +6843,14 @@ function openAboutSheet(){
       <button class="row" id="abDocs"><div class="grow">Документы</div><span class="chev">›</span></button>
       <button class="row" id="abDonors"><div class="grow">Донатеры<div class="sub">Кто поддержал Ordo и как поддержать</div></div><span class="chev">›</span></button>
       <button class="row" id="abTeam"><div class="grow">Команда<div class="sub">Кто делает Ordo</div></div><span class="chev">›</span></button>
-      <button class="row" id="abMail"><div class="grow">Связь<div class="sub">Telegram · @mediocreep</div></div><span class="chev">›</span></button>
+      <button class="row" id="abMail"><div class="grow">Поддержка<div class="sub">Чат с разработчиками</div></div><span class="chev">›</span></button>
     </div>
     <div class="actions"><button class="btn btn-p" id="abOk">Закрыть</button></div>`);
   setActiveTab(null); /* ordo-132: «О проекте» — подстраница, подсветка «Профиля» снимается; closeSheet вернёт её при закрытии */
   document.getElementById('abDocs').onclick = () => Docs.open(null, true);
   document.getElementById('abDonors').onclick = () => Donors.open();
   document.getElementById('abTeam').onclick = () => Team.open();
-  document.getElementById('abMail').onclick = () => { location.href = SUPPORT_URL; };
+  document.getElementById('abMail').onclick = () => { closeSheet(true); Support.open(); };
   document.getElementById('abOk').onclick = closeSheet;
   return w;
 }
@@ -6735,6 +6893,7 @@ function vProfile(){
     (me && !S.demo) ? `<button class="row" id="pfWebcal"><div class="grow"><b>Живая подписка (webcal)</b><div class="sub">Календарь обновляется сам при изменении очереди — обычно в течение нескольких часов.</div></div><span class="chev">›</span></button>` : '',
     isStaff() ? `<button class="row" id="pfAdm"><div class="grow"><b>Администрирование</b><div class="sub">Группы, доступ, состояние, события</div></div><span class="chev">›</span></button>` : '',
     isLeader() ? `<button class="row" id="pfPeople"><div class="grow"><b>Группа</b><div class="sub">Состав, приглашения</div></div><span class="chev">›</span></button>` : '',
+    `<button class="row" id="pfSupport"><div class="grow"><b>Поддержка</b><div class="sub">${S.profile?.role === 'admin' && !S.demo ? 'Сообщения пользователей' : 'Чат с разработчиками'}</div></div><span class="sp-badge hidden" id="spBdg"></span><span class="chev">›</span></button>`,
     `<button class="row" id="pfReq"><div class="grow"><b>Обращения</b></div><span class="chev">›</span></button>`,
     (me && !S.demo) || S.demo ? `<button class="row" id="pfQr"><div class="grow"><b>QR на дверь</b></div><span class="chev">›</span></button>` : '',
     `<button class="row" id="pfVol"><div class="grow">Волонтёрство</div><span class="chev">›</span></button>`,
@@ -6814,6 +6973,8 @@ function vProfile(){
   const pqr = $('#pfQr'); if(pqr) pqr.onclick = () => { S.view = 'qr'; render(); };
   const vl = $('#pfVol'); if(vl) vl.onclick = () => { S.view = 'vol'; render(); };
   $('#pfAbout').onclick = () => openAboutSheet();
+  $('#pfSupport').onclick = () => Support.open();
+  Support.refreshBadge();
   $('#pfTheme').onclick = () => { Theme.toggle(); const v = $('#pfThemeVal'); if(v) v.textContent = document.body.classList.contains('light') ? 'Светлое' : 'Тёмное'; };
   $('#pfOut').onclick = () => confirmBox('Выйти?', 'Придётся войти заново.', 'Выйти', () => Auth.logout(), true);
   histRender();
@@ -7055,6 +7216,7 @@ function render(){
   if(v === 'queue') vQueue();
   else if(v === 'people' && isLeader()) vPeople();
   else if(v === 'requests') vRequests();
+  else if(v === 'support') vSupport();
   else if(v === 'vol') vVolunteer();
   else if(v === 'qr') vQr();
   else if(v === 'profile') vProfile();
