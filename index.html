@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-213-fixes';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-214-pc-logic';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2888,6 +2888,11 @@ body.sp-chat #verBar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 body.qdrag{touch-action:none}
 .qrow{min-width:0}
 .qrow .qname{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+/* ordo-214: на широком экране контент — аккуратная колонка (до 760 px по центру), а не растянутые на всю ширину строки. Откат: удалить блок. */
+@media (min-width:960px){
+  .wrap{max-width:760px;margin-left:auto;margin-right:auto}
+  .topbar-in{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -4092,6 +4097,7 @@ function logReorder(personId, name, from, to){
   S.state.log.push({
     at: new Date().toISOString(),
     kind: 'reorder',
+    pid: personId,
     action: `${actor} перетащил(а) ${target}: позиция ${from} \u2192 ${to}`,
     people: []
   });
@@ -5994,7 +6000,7 @@ function whyHereLines(p){
   for(let k = log.length - 1; k >= 0; k--){
     const en = log[k];
     if(!en || en.writeoff || !Array.isArray(en.people)) continue;
-    const it = en.people.find(x => x && !x.sub && x.id === p.id);
+    const it = en.people.find(x => x && !x.sub && x.id === p.id && x.status === STATUS.PRESENT);
     if(it){ lastDuty = { en, it }; break; }
   }
   if(lastDuty){
@@ -6040,7 +6046,7 @@ function whyHereLines(p){
   if(c.absent + c.escaped > 0) lines.push({ k:'Пропуски', v:`не было: ${c.absent}, ${f ? 'сбежала' : 'сбежал'}: ${c.escaped}` });
   for(let k = log.length - 1; k >= 0; k--){
     const en = log[k];
-    if(en && en.kind === 'reorder' && en.action && en.action.includes(p.name)){
+    if(en && en.kind === 'reorder' && en.action && (en.pid ? en.pid === p.id : (en.action.includes(`перетащил(а) ${p.name}:`) || en.action.startsWith(`${p.name} перетащил(а) себя:`)))){
       lines.push({ k:'Перестановка', v:`${en.action} — ${dateShort(en.at)}` });
       break;
     }
@@ -7399,7 +7405,7 @@ function initPTR(){
   document.addEventListener('touchstart', e => {
     if(!S.user || S.busy || e.touches.length !== 1){ y0 = null; return; }
     const t = e.target;
-    if(t.closest && t.closest('.sheet,.modal,.gmenu,input,textarea,select,.qgrip')){ y0 = null; return; }
+    if(t.closest && t.closest('.sheet,.modal,.gmenu,input,textarea,select,.qgrip,.sp-screen,.s-drag')){ y0 = null; return; }
   window.__ptrCancel = () => { y0 = null; pulling = false; dy = 0; el.style.transform = ''; el.style.boxShadow = 'none'; };
     y0 = e.touches[0].clientY; pulling = false; dy = 0;
   }, { passive:true });
