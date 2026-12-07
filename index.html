@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-212-team';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-213-fixes';})();</script>
 <style>
 /* Ordo · Jobs-2026 design layer */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2870,6 +2870,24 @@ body:not(.light) .stat-ic.good{color:#fff}
 body:not(.light) .stat-ic.bad{color:var(--sec)}
 /* ordo-212: светлая тема убрана; роли в «Команде» у всех капсом. */
 .trole{text-transform:uppercase}
+/* ordo-213: чат на весь экран (шапка с «назад» и поле ввода всегда на месте, прокручивается только переписка); плашка «новая версия» внизу;
+   боковое меню на широком экране без наложения подписи; ровные строки достижений. Откат: удалить блок. */
+body.sp-chat{overflow:hidden;overscroll-behavior:none}
+body.sp-chat .topbar,body.sp-chat .tabbar,body.sp-chat #ptr{display:none!important}
+.sp-screen{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:40;display:flex;flex-direction:column;animation:none!important}
+.sp-screen .sp-head{flex:none;margin:0;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bar);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--hair)}
+.sp-screen .sp-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sp-screen .sp-list>:first-child{margin-top:auto}
+.sp-screen .sp-bar{position:static;flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--hair);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+@media (min-width:700px){.sp-screen{max-width:640px;margin:0 auto}}
+#verBar{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}
+body.sp-chat #verBar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+@media (min-width:960px){.tabbar-in{padding-top:84px!important}}
+.achv-list .achv{background:none!important;padding-top:12px!important;padding-bottom:12px!important}
+.achv-list .achv-bar{margin-bottom:0!important}
+body.qdrag{touch-action:none}
+.qrow{min-width:0}
+.qrow .qname{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -2878,7 +2896,6 @@ body:not(.light) .stat-ic.bad{color:var(--sec)}
 <div id="root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.8"></script>
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
 'use strict';
@@ -5595,7 +5612,7 @@ function aoaToRows(aoa){
 
 /* ---------------- shell ---------------- */
 function shell(content, active){
-  document.body.classList.toggle('sp-open', S.view === 'support');
+  document.body.classList.remove('sp-chat');
   S._activeTab = active || null; /* ordo-132: какая вкладка подсвечена; подстраницы (vol/admin) — не вкладки */
   /* ordo-166: фоновая перерисовка того же экрана (realtime, обновление данных)
      не должна заново проигрывать анимацию входа — иначе главная «моргает»
@@ -5607,7 +5624,7 @@ function shell(content, active){
   const tabs = [['home','Главная',ICON.home],['queue','Очередь',ICON.queue]];
   tabs.push(['profile','Профиль',ICON.user]);
   const short = (S.profile?.display_name || S.user?.email || '').split('@')[0];
-  const _titles = { home:'Главная', queue:'Очередь', people:'Группа', requests:'Обращения', support:'Поддержка', profile:'Профиль', admin:'Администрирование', vol:'Волонтёрство', qr:'QR на дверь' };
+  const _titles = { home:'Главная', queue:'Очередь', people:'Группа', requests:'Заявки', support:'Поддержка', profile:'Профиль', admin:'Администрирование', vol:'Волонтёрство', qr:'QR на дверь' };
   document.title = (_titles[S.view] || 'Ordo') + ' · Ordo';
   root.innerHTML = `
   <div class="topbar"><div class="topbar-in">
@@ -6047,7 +6064,7 @@ function vQueue(){
     if(cur.has(p.id)) tags.push('<span class="tag blue">сейчас</span>');
     else if(ds.has(p.id)) tags.push('<span class="tag amber">долг</span>');
     const ord = S.orderMode && isLeader()
-      ? (window.Sortable
+      ? (true
         ? `<span class="qgrip" role="button" tabindex="0" aria-label="Переместить (стрелки вверх/вниз)">⋮⋮</span>`
         : `<button class="stepbtn" data-mv="${esc(p.id)}|-1" aria-label="Выше">↑</button><button class="stepbtn" data-mv="${esc(p.id)}|1" aria-label="Ниже">↓</button>`) : '';
     return `<div class="qrow${isMe ? ' me' : ''}${i < 5 && !S.orderMode ? ' qp qp' + i : ''}${cur.has(p.id) ? ' cur' : ''}" data-pid="${esc(p.id)}"><span class="qnum">${String(i + 1).padStart(2,'0')}</span>
@@ -6255,66 +6272,99 @@ function vQr(){
 /* Перетаскивание очереди: ручка .qgrip, подтверждение при отпускании.
    Людей на паузе в показе нет, но их места в сохранённой очереди не трогаем. */
 function initQueueSort(){
-  if(S._sortable){ try{ S._sortable.destroy(); }catch(_){} S._sortable = null; }
-  if(!window.Sortable || !S.orderMode || !isLeader()) return;
+  if(S._qsCleanup){ try{ S._qsCleanup(); }catch(_){} S._qsCleanup = null; }
+  if(!S.orderMode || !isLeader()) return;
   const box = document.getElementById('qList');
   if(!box || !box.querySelector('.qgrip')) return;
-  /* автоскролл страницы у краёв экрана во время перетаскивания */
-  let edgeDir = 0, edgeRaf = 0;
-  const edgeLoop = () => {
-    if(edgeDir !== 0){ window.scrollBy(0, edgeDir * 16); edgeRaf = requestAnimationFrame(edgeLoop); }
-    else edgeRaf = 0;
+  let drag = null, raf = 0, edgeDir = 0;
+  const rowsOf = () => Array.from(box.querySelectorAll('.qrow'));
+  /* ordo-213: своё перетаскивание на Pointer Events — без внешней библиотеки; «призрак» ровно под пальцем,
+     строка-заглушка встаёт на место по середине соседей, у краёв экрана страница прокручивается. */
+  const place = y => {
+    if(!drag) return;
+    drag.ghost.style.top = (y - drag.offY) + 'px';
+    const others = rowsOf().filter(x => x !== drag.row);
+    let before = null;
+    for(const x of others){ const r = x.getBoundingClientRect(); if(y < r.top + r.height / 2){ before = x; break; } }
+    if(before){ if(drag.row.nextElementSibling !== before) box.insertBefore(drag.row, before); }
+    else if(box.lastElementChild !== drag.row) box.appendChild(drag.row);
   };
-  const edgeStop = () => { edgeDir = 0; if(edgeRaf){ cancelAnimationFrame(edgeRaf); edgeRaf = 0; } };
-  S._sortable = new Sortable(box, {
-    animation: 180,
-    handle: '.qgrip',
-    ghostClass: 's-ghost',
-    dragClass: 's-drag',
-    forceFallback: true,
-    fallbackClass: 's-drag',
-    fallbackOnBody: true,
-    fallbackTolerance: 3,
-    scroll: false, /* автоскролл свой: колесико во время нативного DnD браузер не отдаёт странице */
-    onStart(){ edgeStop(); if(window.__ptrCancel) window.__ptrCancel(); },
-    onMove(evt){
-      const oe = evt && evt.originalEvent; const y = oe && ((oe.touches && oe.touches[0]) ? oe.touches[0].clientY : oe.clientY);
-      const zone = 110;
-      const dir = (typeof y === 'number') ? (y < zone ? -1 : (y > window.innerHeight - zone ? 1 : 0)) : 0;
-      if(dir !== edgeDir){
-        edgeDir = dir;
-        if(dir !== 0 && !edgeRaf) edgeRaf = requestAnimationFrame(edgeLoop);
-      }
-    },
-    onEnd(ev){
-      edgeStop();
-      if(ev.oldIndex === ev.newIndex) return;
-      const pid = ev.item && ev.item.dataset.pid;
-      const person = S.people.find(p => p.id === pid);
-      const name = person ? person.name : 'Участник';
-      const to = ev.newIndex + 1;
-      const total = box.querySelectorAll('.qrow').length;
-      const newVisible = Array.from(box.querySelectorAll('.qrow')).map(r => r.dataset.pid);
-      confirmBox('Переместить?', `«${esc(name)}» — на позицию ${to} из ${total}`, 'Переместить',
-        () => run(async () => {
-          const stored = (S.state.queue || []).slice();
-          const vis = new Set(newVisible);
-          const it = newVisible[Symbol.iterator]();
-          const merged = stored.map(id => vis.has(id) ? it.next().value : id);
-          const seen = new Set(merged);
-          newVisible.forEach(id => { if(id && !seen.has(id)){ merged.push(id); seen.add(id); } });
-          S.state.queue = merged;
-          logReorder(pid, name, ev.oldIndex + 1, to);
-          await Store.saveState();
-          await Store.audit('queue_reordered', { person_id: pid, name, from: ev.oldIndex + 1, to });
-          render();
-          toast('Очередь обновлена');
-        }),
-        false,
-        () => render()
-      );
-    }
-  });
+  const loop = () => {
+    if(drag && edgeDir !== 0){ window.scrollBy(0, edgeDir * 14); place(drag.y); raf = requestAnimationFrame(loop); }
+    else raf = 0;
+  };
+  const onDown = e => {
+    const grip = e.target.closest && e.target.closest('.qgrip');
+    if(!grip || !box.contains(grip) || drag || S.busy) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    const row = grip.closest('.qrow'); if(!row) return;
+    e.preventDefault();
+    if(window.__ptrCancel) window.__ptrCancel();
+    const r = row.getBoundingClientRect();
+    const ghost = row.cloneNode(true);
+    ghost.classList.add('s-drag');
+    ghost.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:100000;pointer-events:none;box-sizing:border-box`;
+    document.body.appendChild(ghost);
+    row.classList.add('s-ghost');
+    drag = { row, ghost, oldIndex: rowsOf().indexOf(row), offY: e.clientY - r.top, y: e.clientY, id: e.pointerId };
+    document.body.classList.add('qdrag');
+  };
+  const onMove = e => {
+    if(!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.y = e.clientY;
+    place(e.clientY);
+    const zone = 110;
+    const dir = e.clientY < zone ? -1 : (e.clientY > window.innerHeight - zone ? 1 : 0);
+    if(dir !== edgeDir){ edgeDir = dir; if(dir !== 0 && !raf) raf = requestAnimationFrame(loop); }
+  };
+  const finish = (e, cancelled) => {
+    if(!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag; drag = null; edgeDir = 0;
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
+    d.ghost.remove(); d.row.classList.remove('s-ghost');
+    document.body.classList.remove('qdrag');
+    const newIndex = rowsOf().indexOf(d.row);
+    if(cancelled || newIndex === d.oldIndex){ if(newIndex !== d.oldIndex) render(); return; }
+    const pid = d.row.dataset.pid;
+    const person = S.people.find(p => p.id === pid);
+    const name = person ? person.name : 'Участник';
+    const to = newIndex + 1;
+    const total = rowsOf().length;
+    const newVisible = rowsOf().map(r => r.dataset.pid);
+    confirmBox('Переместить?', `«${esc(name)}» — на позицию ${to} из ${total}`, 'Переместить',
+      () => run(async () => {
+        const stored = (S.state.queue || []).slice();
+        const vis = new Set(newVisible);
+        const it = newVisible[Symbol.iterator]();
+        const merged = stored.map(id => vis.has(id) ? it.next().value : id);
+        const seen = new Set(merged);
+        newVisible.forEach(id => { if(id && !seen.has(id)){ merged.push(id); seen.add(id); } });
+        S.state.queue = merged;
+        logReorder(pid, name, d.oldIndex + 1, to);
+        await Store.saveState();
+        await Store.audit('queue_reordered', { person_id: pid, name, from: d.oldIndex + 1, to });
+        render();
+        toast('Очередь обновлена');
+      }),
+      false,
+      () => render()
+    );
+  };
+  const onUp = e => finish(e, false);
+  const onCancel = e => finish(e, true);
+  box.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove, { passive:false });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onCancel);
+  S._qsCleanup = () => {
+    box.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
+    if(drag){ drag.ghost.remove(); drag = null; document.body.classList.remove('qdrag'); }
+  };
 }
 
 /* ---------------- people ---------------- */
@@ -6379,6 +6429,20 @@ const Support = {
     S.view = 'profile'; render(); window.scrollTo(0, 0);
   },
   markRead(uid){ try{ db.rpc('support_mark_read', { p_thread: uid }).then(() => Support.refreshBadge(), () => {}); }catch(_){} },
+  fit(){
+    const el = document.getElementById('spScreen'); if(!el) return;
+    const vv = window.visualViewport;
+    el.style.height = (vv ? vv.height : window.innerHeight) + 'px';
+    el.style.top = (vv ? vv.offsetTop : 0) + 'px';
+    const l = document.getElementById('spList');
+    if(l && (l.scrollHeight - l.scrollTop - l.clientHeight) < 200) l.scrollTop = l.scrollHeight;
+  },
+  bindViewport(){
+    if(Support._vv) return; Support._vv = true;
+    const f = () => Support.fit();
+    if(window.visualViewport){ window.visualViewport.addEventListener('resize', f); window.visualViewport.addEventListener('scroll', f); }
+    window.addEventListener('resize', f);
+  },
   async refreshBadge(){
     try{
       if(S.demo || !db) return;
@@ -6404,7 +6468,7 @@ const Support = {
   paintList(stick){
     const el = document.getElementById('spList'); if(!el) return;
     const admin = Support.isAdmin();
-    const near = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 140);
+    const near = (el.scrollHeight - el.scrollTop - el.clientHeight) < 140;
     if(!Support.msgs.length){
       el.innerHTML = `<p class="sp-empty">${admin ? 'Сообщений пока нет.' : 'Напишите нам: что-то сломалось, есть идея или вопрос. Ответ придёт сюда же.'}</p>`;
       return;
@@ -6420,7 +6484,7 @@ const Support = {
       out += `<div class="sp-m ${mine ? 'me' : 'them'}"><div class="sp-b">${esc(m.body)}</div><div class="sp-t">${who}${esc(tm)}</div></div>`;
     });
     el.innerHTML = out;
-    if(stick || near) window.scrollTo(0, document.documentElement.scrollHeight);
+    if(stick || near) el.scrollTop = el.scrollHeight;
   },
   async poll(){
     if(S.view !== 'support'){ clearInterval(Support.timer); Support.timer = 0; return; }
@@ -6468,10 +6532,12 @@ async function vSupport(){
   const inbox = admin && !Support.thread;
   const title = inbox ? 'Обращения' : (admin ? (Support.threadName || 'Чат') : 'Поддержка');
   const sendIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  shell(`<div class="sp-head"><button class="backbtn" id="spBack" aria-label="Назад" type="button">‹</button><h1 class="stitle sp-title">${esc(title)}</h1></div>` +
-    (inbox
-      ? `<div id="spInbox" class="sp-inbox"><p class="sp-empty">Загрузка…</p></div>`
-      : `<div class="sp-wrap"><div id="spList" class="sp-list"></div><div class="sp-bar"><textarea id="spIn" class="sp-in" rows="1" maxlength="2000" placeholder="Сообщение…" enterkeyhint="send" autocomplete="off"></textarea><button class="sp-send" id="spSend" type="button" aria-label="Отправить">${sendIc}</button></div></div>`), 'profile');
+  const headHtml = `<div class="sp-head"><button class="backbtn" id="spBack" aria-label="Назад" type="button">‹</button><h1 class="stitle sp-title">${esc(title)}</h1></div>`;
+  shell(inbox
+    ? headHtml + `<div id="spInbox" class="sp-inbox"><p class="sp-empty">Загрузка…</p></div>`
+    : `<div class="sp-screen" id="spScreen">${headHtml}<div id="spList" class="sp-list"></div><div class="sp-bar"><textarea id="spIn" class="sp-in" rows="1" maxlength="2000" placeholder="Сообщение…" enterkeyhint="send" autocomplete="off"></textarea><button class="sp-send" id="spSend" type="button" aria-label="Отправить">${sendIc}</button></div></div>`, 'profile');
+  document.body.classList.toggle('sp-chat', !inbox);
+  if(!inbox){ Support.bindViewport(); Support.fit(); window.scrollTo(0, 0); }
   document.getElementById('spBack').onclick = () => Support.back();
   if(!Support.timer) Support.timer = setInterval(() => Support.poll(), 4000);
   if(inbox){
@@ -6483,6 +6549,7 @@ async function vSupport(){
   inp.value = Support.draft || '';
   const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; };
   grow();
+  inp.addEventListener('focus', () => setTimeout(() => { const l = document.getElementById('spList'); if(l) l.scrollTop = l.scrollHeight; Support.fit(); }, 280));
   inp.addEventListener('input', () => { Support.draft = inp.value; grow(); });
   inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches){ e.preventDefault(); Support.send(); } });
   document.getElementById('spSend').onclick = () => Support.send();
@@ -6504,13 +6571,10 @@ async function vRequests(){
   const staff = isStaff();
   let list = document.getElementById('rqList');
   if(!list){
-    shell(`<h1 class="stitle" style="margin-top:4px">Обращения</h1>
-      <div class="rows" style="margin-top:16px"><div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><div class="grow"><b>Обратная связь</b><div class="sub">Что-то сломалось или есть идея — напишите нам прямо здесь.</div></div><button class="btn btn-p" id="fbMail" style="min-height:44px">Написать в поддержку</button></div></div>
+    shell(`<h1 class="stitle" style="margin-top:4px">Заявки</h1>
       ` +
       (staff ? `<div id="rqBody"><div class="eyebrow" style="margin:20px 0 4px">Заявки · ожидают решения</div><div id="rqList"></div></div>`
              : (!S.demo && isLeader()) ? `<div id="rqBody"><div class="eyebrow" style="margin:28px 0 4px">Мои заявки</div><div id="rqList"></div></div>` : ''), 'profile');
-    const fbBtn = document.getElementById('fbMail');
-    if(fbBtn) fbBtn.onclick = () => Support.open();
     list = document.getElementById('rqList');
     if(!list) return; /* студент: только обратная связь, секции заявок нет */
   }
@@ -6890,15 +6954,14 @@ function openAboutSheet(){
       <button class="row" id="abDocs"><div class="grow">Документы</div><span class="chev">›</span></button>
       <button class="row" id="abDonors"><div class="grow">Донатеры<div class="sub">Кто поддержал Ordo и как поддержать</div></div><span class="chev">›</span></button>
       <button class="row" id="abTeam"><div class="grow">Команда<div class="sub">Кто делает Ordo</div></div><span class="chev">›</span></button>
-      <button class="row" id="abMail"><div class="grow">Поддержка<div class="sub">Чат с разработчиками</div></div><span class="chev">›</span></button>
+      
     </div>
     <div class="actions"><button class="btn btn-p" id="abOk">Закрыть</button></div>`);
   setActiveTab(null); /* ordo-132: «О проекте» — подстраница, подсветка «Профиля» снимается; closeSheet вернёт её при закрытии */
   document.getElementById('abDocs').onclick = () => Docs.open(null, true);
   document.getElementById('abDonors').onclick = () => Donors.open();
   document.getElementById('abTeam').onclick = () => Team.open();
-  document.getElementById('abMail').onclick = () => { closeSheet(true); Support.open(); };
-  document.getElementById('abOk').onclick = closeSheet;
+    document.getElementById('abOk').onclick = closeSheet;
   return w;
 }
 function vProfile(){
@@ -6941,7 +7004,7 @@ function vProfile(){
     isStaff() ? `<button class="row" id="pfAdm"><div class="grow"><b>Администрирование</b><div class="sub">Группы, доступ, состояние, события</div></div><span class="chev">›</span></button>` : '',
     isLeader() ? `<button class="row" id="pfPeople"><div class="grow"><b>Группа</b><div class="sub">Состав, приглашения</div></div><span class="chev">›</span></button>` : '',
     `<button class="row" id="pfSupport"><div class="grow"><b>Поддержка</b><div class="sub">${S.profile?.role === 'admin' && !S.demo ? 'Сообщения пользователей' : 'Чат с разработчиками'}</div></div><span class="sp-badge hidden" id="spBdg"></span><span class="chev">›</span></button>`,
-    `<button class="row" id="pfReq"><div class="grow"><b>Обращения</b></div><span class="chev">›</span></button>`,
+    (isStaff() || (!S.demo && isLeader())) ? `<button class="row" id="pfReq"><div class="grow"><b>Заявки</b><div class="sub">Добавить или убрать человека</div></div><span class="chev">›</span></button>` : '',
     (me && !S.demo) || S.demo ? `<button class="row" id="pfQr"><div class="grow"><b>QR на дверь</b></div><span class="chev">›</span></button>` : '',
     `<button class="row" id="pfVol"><div class="grow">Волонтёрство</div><span class="chev">›</span></button>`,
     `<button class="row" id="pfAbout"><div class="grow">О проекте</div><span class="chev">›</span></button>`,
