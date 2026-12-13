@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="img/team-damir.jpg">
 <link rel="preload" as="image" href="img/team-alex.jpg">
 <title>Ordo</title>
-<script>(function(){window.__ORDO_BUILD='ordo-215-polished';})();</script>
+<script>(function(){window.__ORDO_BUILD='ordo-217-desktop';})();</script>
 <style>/* Ordo · стили. Порядок строк = порядок каскада; перебитые объявления удалены; одноимённые блоки слиты там, где это не меняет каскад; :hover действует только для мыши. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;overscroll-behavior-y:none}
@@ -1018,6 +1018,46 @@ input.inp[type="datetime-local"]{color-scheme:dark;min-height:52px;background-co
 .demolabel{white-space:nowrap;font-size:13px}
 .demoseg button{padding:0 11px;font-size:13px}
 .demobanner .demobanner-btn,.demobanner #demoExit{padding-left:12px;padding-right:12px}
+
+/* ordo-216: правки по скриншотам */
+select.inp{background-repeat:no-repeat;background-position:right 16px center;background-size:14px 14px}
+.qlist{gap:0}
+/* звёзды остаются фоном: кнопки, плашки и панели непрозрачные, звёзды сквозь них не просвечивают */
+body:not(.light) .topbar,body:not(.light) .tabbar{background:#020307}
+body:not(.light) .btn-q,body:not(.light) .iconbtn,body:not(.light) .fchip,body:not(.light) .linkbtn,body:not(.light) .accessbtn,body:not(.light) .gsel{background-color:var(--surface)}
+:where(body:not(.light)) .tag{background-color:var(--surface)}
+
+/* ordo-217: вёрстка для ПК — логотип над меню, единая ширина, Главная в две колонки */
+.home-cols,.hc-l,.hc-r{display:contents}
+.vin .hc-l>*,.vin .hc-r>*{animation:ordoRise .45s var(--ease-out) backwards}
+.vin .hc-l>*:nth-child(2),.vin .hc-r>*:nth-child(2){animation-delay:.04s}
+.vin .hc-l>*:nth-child(3),.vin .hc-r>*:nth-child(3){animation-delay:.08s}
+.vin .hc-l>*:nth-child(4),.vin .hc-r>*:nth-child(4){animation-delay:.12s}
+.vin .hc-l>*:nth-child(n+5),.vin .hc-r>*:nth-child(n+5){animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){.vin .hc-l>*,.vin .hc-r>*{animation:none!important}}
+@media (min-width:960px){
+  :root,body:has(.tabbar){--ordo-rail:272px}
+  .topbar{left:0!important;right:0!important}
+  .topbar-in{max-width:none!important;padding-left:28px!important;padding-right:max(42px,calc((100vw - var(--ordo-rail) - 960px)/2 + 42px))!important}
+  .topbar-in{gap:12px!important}
+  .topbar-in .brand{gap:8px}
+  .topbar-in .brand b{letter-spacing:.14em;font-size:15px}
+  .topbar-in .gsel{padding-left:10px;padding-right:10px}
+  .topbar-in{padding-left:22px!important}
+  .topbar::after{content:'';position:absolute;top:0;bottom:0;left:var(--ordo-rail);width:1px;background:var(--hair);pointer-events:none}
+  .tabbar{top:76px!important}
+  .tabbar::before{top:26px!important}
+  .tabbar-in{padding-top:68px!important}
+  main.screen{margin-left:var(--ordo-rail)}
+  .wrap{width:100%!important;max-width:960px!important;margin-left:auto!important;margin-right:auto!important;padding:0 42px!important}
+  .demobanner{left:var(--ordo-rail)!important;padding-left:max(42px,calc((100vw - var(--ordo-rail) - 960px)/2 + 42px))!important;padding-right:max(42px,calc((100vw - var(--ordo-rail) - 960px)/2 + 42px))!important}
+}
+@media (min-width:1100px){
+  .home-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  .hc-l,.hc-r{display:block;min-width:0}
+  .hc-l .hero{font-size:clamp(34px,3.3vw,46px)}
+  .hc-r>:first-child{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -1606,7 +1646,7 @@ const Store = {
         const c = JSON.parse(localStorage.getItem('ordo-cache-' + S.user.id) || 'null');
         if(c && c.group){ Object.assign(S, { profile:c.profile, group:c.group, membership:c.membership, people:c.people, state:c.state, memberRoles:c.memberRoles || {}, groupCurators:c.groupCurators || [], stateVer:null, fromCache:true }); if(c.reqN != null) S._reqN = c.reqN; S._cacheSig = sigPS(); S._wasCached = true; render(); }
       }catch(_){}
-      if(!S.fromCache && !S.group) root.innerHTML = `<main class="screen"><div class="wrap"><div class="skeleton sk-title"></div>${skeletonRows(4)}${skeletonRows(2)}</div></main>`; /* ordo-215: вместо пустого экрана */
+      if(!S.fromCache && !S.group) root.innerHTML = `<div class="topbar"><div class="topbar-in"><div class="brand">${MARK}<b>Ordo</b></div></div></div><main class="screen"><div class="wrap"><div class="skeleton sk-title"></div>${skeletonRows(4)}${skeletonRows(2)}</div></main>`; /* ordo-215: вместо пустого экрана */
       await Store.loadUser();
       if(DeepLink.groupParam()) DeepLink.clearGroupParam();
       if(Invite.param()){ Invite.showLoggedIn(Invite.param()); return; }
@@ -3771,7 +3811,7 @@ function shell(content, active){
     </div>
   </div></div>
   ${S.demo ? `<div class="demobanner"><span class="demolabel">Демо-режим</span><div class="demoseg" role="group" aria-label="Роль"><button type="button" data-demo-role="student" class="${S.demoLeader ? '' : 'on'}" aria-pressed="${S.demoLeader ? 'false' : 'true'}">Студент</button><button type="button" data-demo-role="leader" class="${S.demoLeader ? 'on' : ''}" aria-pressed="${S.demoLeader ? 'true' : 'false'}">Староста</button></div><button class="demobanner-btn" id="demoExit" type="button">Выйти</button></div>` : ''}
-  <main class="screen" id="main" tabindex="-1"><div class="wrap${_vin}">${content}</div></main>
+  <main class="screen" id="main" tabindex="-1"><div class="wrap${_vin} v-${S.view}">${content}</div></main>
   <nav class="tabbar" aria-label="Навигация"><div class="tabbar-in">
     ${tabs.map(([k,l,ic]) => `<button class="tab${active===k?' on':''}" data-tab="${k}"${active===k?' aria-current="page"':''}>${ic}<span>${l}</span>${k==='requests'?`<span class="bdg${S._reqN > 0 ? '' : ' hidden'}" id="reqBdg">${S._reqN > 0 ? (S._reqN > 9 ? '9+' : S._reqN) : ''}</span>`:''}${k==='profile' && EmailSwitch.needsAction() ? `<span class="bdg-dot"></span>` : ''}</button>`).join('')}
   </div></nav>`;
@@ -3985,7 +4025,7 @@ function vHome(){
      Даты примерные — оговорка одной строкой под списком. */
   /* ordo-167: строка дня — бейдж даты слева (56px: число + «ноя · пн»),
      справа имена по одному на строку в .duty-person (nowrap). */
-  const nextCard = pairs.length
+  const nextCard = (pairs.length && !paused)
     ? `<button class="nextcard" id="nextCard"><span class="eyebrow">Следующие дежурные</span>
       ${pairs.map((pr, i) => { const b = Fair.dateBadge(Fair.forecast(2 * i)); return `<span class="next-row"><span class="next-date-badge"><b>${b.day}</b><span>${esc(b.mon)} · ${esc(b.wd)}</span></span><span class="next-names">${fullNames(pr).map(n => `<span class="duty-person">${esc(n)}</span>`).join('')}</span></span>`; }).join('')}
       <span class="tiny">Даты примерные — очередь может сдвинуться.</span></button>`
@@ -4008,7 +4048,7 @@ function vHome(){
   const dw = n => { const a = n % 10, b = n % 100; return b > 10 && b < 15 ? 'дней' : a === 1 ? 'день' : (a > 1 && a < 5) ? 'дня' : 'дней'; };
   let meBig = '', meCap = '', meNum = 0;
   if(meIdx >= 0){
-    if(paused){ const pi = Pause.info(); const ud = Pause.untilText(pi.until); meBig = pi.reason || 'Пауза'; meCap = ud ? 'Пауза до ' + ud : 'Очередь на паузе'; }
+    if(paused){ meBig = '№' + (meIdx + 1); meCap = `из ${q.length} · очередь на паузе`; }
     else if(isDebtor){ meBig = 'Долг'; meCap = 'Назначат вне очереди'; }
     else if(inCurrent){ meBig = 'Сегодня'; meCap = 'Вы дежурите'; }
     else if(fcDate){
@@ -4070,7 +4110,7 @@ function vHome(){
   }
   const moreBody = `${lastLine}${debtLine}`;
   const more = moreBody.trim() ? `<details class="sec hist-fold"><summary class="hist-sum"><span class="hist-title">Подробности группы</span></summary>${moreBody}</details>` : '';
-  const html = `${hero}${installHintHtml()}${overdueHtml}${liveMarks}${checkHtml}${action}${meCard}${nextCard}${more}`;
+  const html = `<div class="home-cols"><div class="hc-l">${hero}${installHintHtml()}${overdueHtml}${liveMarks}${checkHtml}${action}</div><div class="hc-r">${meCard}${nextCard}${more}</div></div>`;
   shell(html, 'home');
   document.querySelectorAll('.me-big[data-n]').forEach(el => {
     const n = +el.dataset.n;
@@ -4205,8 +4245,7 @@ function vQueue(){
   }).join('');
   const head = `<div class="sec-head" style="margin-top:4px"><h1 class="stitle">Очередь</h1>
     <span style="display:flex;gap:8px;align-items:baseline">${isLeader() ? `<button class="linkbtn" id="ordTgl">${S.orderMode ? 'Готово' : 'Порядок'}</button>` : ''}</span></div>
-    <p class="body2">${q.length} ${peopleWord(q.length)}</p>
-    ${(S.groupCurators && S.groupCurators.length) ? `<p class="tiny" style="margin-top:2px">Куратор: ${esc(S.groupCurators.join(', '))}</p>` : ''}`;
+    <p class="body2">${q.length} ${peopleWord(q.length)}</p>`;
   shell(`${head}<div class="sec qlist" id="qList" style="margin-top:16px">${rows || '<p class="body2">Пока никого в очереди</p>'}</div>${(() => { const f = Fair.index(S.state.log, S.people); return f.value != null && Fair.duties(S.state.log) >= Fair.MIN_DUTIES ? `<p class="tiny" style="margin-top:18px"><button id="fairLine" style="text-decoration:underline;color:var(--sec)">Справедливость ${f.value}/100</button></p>` : ''; })()}`, 'queue');
   const fl = $('#fairLine'); if(fl) fl.onclick = () => toast('Чем ближе к 100, тем ровнее нагрузка между людьми');
   const t = $('#ordTgl'); if(t) t.onclick = () => { S.orderMode = !S.orderMode; render(); };
@@ -4631,7 +4670,7 @@ const Support = {
   paintInbox(){
     const el = document.getElementById('spInbox'); if(!el) return;
     if(!Support.inbox.length){ el.innerHTML = '<p class="sp-empty">Пока никто не писал.</p>'; return; }
-    el.innerHTML = '<div class="rows">' + Support.inbox.map(t => `<button class="row sp-row" data-th="${esc(t.thread_user_id)}" data-nm="${esc(t.display_name || '')}"><div class="grow"><b>${esc(t.display_name || 'Без имени')}</b>${(Support._grp && Support._grp[t.thread_user_id]) ? ` <span class="tag">${esc(Support._grp[t.thread_user_id])}</span>` : ''}<div class="sub">${t.last_from_staff ? 'Вы: ' : ''}${esc(String(t.last_body || '').slice(0, 80))}</div></div><span class="tiny" style="margin-right:8px">${esc(fmt(t.last_at))}</span>${t.unread > 0 ? `<span class="sp-badge">${t.unread > 9 ? '9+' : t.unread}</span>` : ''}<span class="chev">›</span></button>`).join('') + '</div>';
+    el.innerHTML = '<div class="rows">' + Support.inbox.map(t => `<button class="row sp-row" data-th="${esc(t.thread_user_id)}" data-nm="${esc(t.display_name || '')}"><div class="grow"><b>${esc(t.display_name || 'Без имени')}</b>${(Support._grp && Support._grp[t.thread_user_id]) ? `<div style="margin-top:6px"><span class="tag">${esc(Support._grp[t.thread_user_id])}</span></div>` : ''}<div class="sub">${t.last_from_staff ? 'Вы: ' : ''}${esc(String(t.last_body || '').slice(0, 80))}</div></div><span class="tiny" style="margin-right:8px">${esc(fmt(t.last_at))}</span>${t.unread > 0 ? `<span class="sp-badge">${t.unread > 9 ? '9+' : t.unread}</span>` : ''}<span class="chev">›</span></button>`).join('') + '</div>';
     el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
       Support.thread = b.dataset.th; Support.threadName = b.dataset.nm; Support.msgs = []; Support._first = true; render(); window.scrollTo(0, 0);
     });
