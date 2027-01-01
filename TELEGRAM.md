@@ -1,16 +1,14 @@
 # Ordo в Telegram: контекст
 
-Состояние на 2027-01-01.
+Состояние на 2027-01-02.
 
-- `ordo-tg` (Supabase): привязка по коду, /stop, рассылка. Развёрнута.
-- `ordo-tg-app` (Supabase): вход и привязка по initData. Развёрнута, verify_jwt=false.
-- `tg.html` (ветка `main`): вход в мини-апп.
+- `tg.html`: вход в мини-апп (Menu Button бота указывает на него).
+- `ordo-tg-app` (Supabase, verify_jwt=false): вход и привязка по initData, `/webhook` (приветствие, /start, /stop), `/setup` (webhook, описание, команды). Код функции хранится только в Supabase.
+- `ordo-tg`: рассылка и привязка по коду (`/start <код>` пересылается сюда).
 - Cron: `ordo-tg-today` (07:30 МСК, будни) включён, `ordo-tg-tomorrow` отключён.
-- Секреты: webhook, cron и `TG_BOT_TOKEN` заданы; `TG_BOT_USERNAME` не задан.
+- Секреты: webhook, cron, `TG_BOT_TOKEN` заданы.
 
 ## Осталось
 
-1. В @BotFather задать Menu Button: https://ordo-site.github.io/tg.html
-2. Проверить вход из Telegram.
-3. Проверить webhook (нужен для /stop).
-4. Ответ `ordo-tg` на /start <код> всё ещё упоминает вечернее напоминание.
+1. Проверить /start и привязку аккаунта.
+2. Напоминания в `ordo-tg` на «ты», кнопка открывает сайт в браузере, а не мини-апп.
