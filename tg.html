@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Ordo · © 2026 Дамир Таджиев. Все права защищены. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ordo</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.8"></script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font:17px/1.45 system-ui,sans-serif;background:#020307;color:#fff}
+a{display:none;padding:12px 24px;border-radius:12px;background:#4d94ff;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<p id="msg">Входим…</p>
+<a id="go" href="./">Открыть Ordo</a>
+<script>
+const URL_ = 'https://jsoxmdqniqcllvglsgbk.supabase.co';
+const KEY = 'sb_publishable_GVt-j4rxXLPrTSSk64fBSQ_3HoiwMJ2';
+const tg = window.Telegram && window.Telegram.WebApp;
+const open_ = () => location.replace('./');
+function show(text) {
+  document.getElementById('msg').textContent = text;
+  document.getElementById('go').style.display = 'inline-block';
+}
+async function api(jwt) {
+  const headers = { 'Content-Type': 'application/json', apikey: KEY };
+  if (jwt) headers.Authorization = 'Bearer ' + jwt;
+  const r = await fetch(URL_ + '/functions/v1/ordo-tg-app', { method: 'POST', headers, body: JSON.stringify({ initData: tg.initData }) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+(async () => {
+  if (!tg || !tg.initData) return open_();
+  tg.ready();
+  tg.expand();
+  try {
+    const sb = supabase.createClient(URL_, KEY);
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      const res = await api(session.access_token);
+      if (res.fresh && tg.isVersionAtLeast('6.9')) return tg.requestWriteAccess(open_);
+      return open_();
+    }
+    const res = await api();
+    if (!res.token_hash) return show('Войдите по логину и паролю, затем закройте окно и откройте снова: так Telegram привяжется к аккаунту.');
+    const { error } = await sb.auth.verifyOtp({ token_hash: res.token_hash, type: 'magiclink' });
+    if (error) throw error;
+    open_();
+  } catch (e) {
+    show('Не получилось войти через Telegram. Можно войти как обычно.');
+  }
+})();
+</script>
+</body>
+</html>
