@@ -1059,6 +1059,12 @@ body:not(.light) .btn-q,body:not(.light) .iconbtn,body:not(.light) .fchip,body:n
   .hc-r>:first-child{margin-top:6px}
 }
 </style>
+<script>(function(){try{window.__inTg=!!(window.TelegramWebviewProxy||sessionStorage.getItem('__telegram__initParams'));}catch(_){}
+if(!window.__inTg)return;var s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';
+s.onload=function(){var t=window.Telegram&&Telegram.WebApp;if(!t)return;t.ready();t.expand();if(t.isVersionAtLeast('7.7'))t.disableVerticalSwipes();};
+document.head.appendChild(s);})();</script>
+<style>.onboard .rise,.onboard .rise *{animation:none!important}.onboard .ocard{animation:obIn .22s ease}@keyframes obIn{from{opacity:0}}
+.onboard.closing .ocard{animation:gclose .26s ease forwards}.vin>*{min-width:0;max-width:100%;box-sizing:border-box}</style>
 </head>
 <body>
 <script>try{var t=localStorage.getItem('dutysite-theme');if(t!=='light')document.body.classList.remove('light')}catch(e){}</script>
@@ -2240,12 +2246,13 @@ const Onboard = {
       d.className = 'onboard'; d.id = 'onboardBox';
       document.body.appendChild(d);
     }
+    if(window.__inTg) slides = slides.filter(x => !x.install);
     const s = slides[i];
     d.innerHTML = `<div class="ocard"><div class="eyebrow rise">${esc(s.eyebrow)}</div>
       <h1 class="rise">${esc(s.title)}</h1>
       ${obIll(s.ill)}
       ${s.install ? installStepsHtml() : `<p class="body2 rise">${esc(s.body)}</p>`}
-      <div class="actions rise"><button class="btn btn-p" id="obNext">${esc(s.btn)}</button>
+      <div class="actions rise"><button class="btn btn-p" id="obNext">${esc(i + 1 < slides.length ? s.btn : 'Готово')}</button>
       ${s.skip ? '<button class="linkbtn" id="obSkip" style="align-self:center">Пропустить</button>' : ''}</div></div>`;
     const close = () => { if(d._closing) return; d._closing = true; Onboard.mark(); d.classList.add('closing'); setTimeout(() => d.remove(), 280); };
     d.querySelector('#obNext').onclick = () => { i + 1 < slides.length ? Onboard.show(i + 1) : close(); };
@@ -3937,6 +3944,7 @@ function volWord(st, name){
 /* ordo-149: подсказка «Добавить на экран Домой» — один раз, только в мобильном
    браузере и только пока сайт не добавлен (standalone). PWA-мета уже в шапке. */
 function installHintHtml(){
+  if(window.__inTg) return '';
   let ua = '';
   try{ ua = (typeof navigator !== 'undefined' && navigator.userAgent) || ''; }catch(_){}
   const ios = /iPhone|iPad|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
